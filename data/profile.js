@@ -11,7 +11,7 @@ export const profile = {
   tagline:
     "I build the systems language models sit on — tool surfaces with real permission boundaries, retrieval that does not leak tenants, and metering that treats tokens as a cost centre.",
   location: "Remote · open worldwide",
-  email: "megamindtheincredible@gmail.com",
+  email: "okhakumheknowledge@gmail.com",
   socials: {
     github: "https://github.com/Knowledge-JO",
     linkedin: "https://www.linkedin.com/in/knowledge-okhakumhe-250b05209/",

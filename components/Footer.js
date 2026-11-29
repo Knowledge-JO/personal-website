@@ -10,10 +10,10 @@ export const Footer = () => (
     <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="hud-label">end of transmission</p>
+          <p className="hud-label">thanks for stopping by</p>
           <p className="mt-3 font-display text-2xl font-black uppercase tracking-wide text-white">
             Let&apos;s build something
-            <span className="text-neon-cyan"> hard</span>.
+            <span className="text-neon-cyan"> cool</span>.
           </p>
           <Link
             href={`mailto:${profile.email}`}
