@@ -10,7 +10,7 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
   gap: 4rem;
   align-items: start;
 }
@@ -27,6 +27,12 @@
 
 .title {
   color: var(--ink);
+}
+
+/* Split letters are separate boxes, so a long word could wrap between
+   them. Keep each word whole; only the space between words may break. */
+.title > span {
+  white-space: nowrap;
 }
 
 .lede {

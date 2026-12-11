@@ -192,7 +192,7 @@ html.lenis body {
 .alt {
   font-family: var(--font-serif);
   font-weight: 300;
-  font-variation-settings: "wght" 300, "wdth" 87.5, "opsz" 120;
+  font-variation-settings: "wght" 300, "wdth" 87.5, "opsz" 60;
   letter-spacing: -0.035em;
 }
 .hHero .char,
@@ -201,7 +201,7 @@ html.lenis body {
 }
 .hHero .alt .char,
 .hSection .alt .char {
-  font-variation-settings: "wght" var(--wght, 300), "wdth" 87.5, "opsz" 120;
+  font-variation-settings: "wght" var(--wght, 300), "wdth" 87.5, "opsz" 60;
 }
 
 .eyebrowM,

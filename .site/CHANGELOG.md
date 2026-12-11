@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-11: Layout fixes from the browser check (branch `light-rebrand`)
+
+- Approved by the owner on 2026-12-11 ("Fix all four"), preview only. Found by checking the preview in a real browser on desktop and phone.
+
+What changed:
+
+- Hero card: waits for the cursor to move before it appears and fades after a short rest, so a resting cursor never covers the headline.
+- Nav bar: a frosted backing in the page colour (night green on the dark section) fades in once the page scrolls, so the name and buttons no longer sit on top of content.
+- Serif words: Playfair optical size lowered from 120 to 60. At 120 the thin crossbar of "H" vanished on ordinary screens ("SHIP" read as "SI IIP").
+- "Selected work": the intro column is wider and each word stays whole, so "SELECTED" no longer splits into "SELECT / ED".
+
 ## 2026-12-11: Stone and emerald redesign (branch `light-rebrand`)
 
 - Approved by the owner on 2026-12-11 ("Rebuild it"), preview only. Replaces the Cobalt build on the same branch, which the owner turned down.

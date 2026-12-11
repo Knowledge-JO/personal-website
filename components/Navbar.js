@@ -19,6 +19,7 @@ export const Navbar = () => {
   const pathname = usePathname();
   const lenisRef = useSmoothScroll();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
 
@@ -40,6 +41,15 @@ export const Navbar = () => {
     },
     [lenisRef]
   );
+
+  // Once the page has moved, the bar gets a backing so the name and buttons
+  // never sit on top of headlines, card text or form fields.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // While open: lock the page, stop Lenis, make the covered page inert so Tab
   // stays in the bar and the menu, focus the first link, close on Escape and
@@ -106,7 +116,9 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className={`${styles.bar} ${open ? styles.barOpen : ""}`}>
+      <header
+        className={`${styles.bar} ${open ? styles.barOpen : ""} ${scrolled ? styles.barScrolled : ""}`}
+      >
         <div className={styles.inner}>
           <Link href="/" className={styles.brand} onClick={onBrandClick}>
             Knowledge

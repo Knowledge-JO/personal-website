@@ -13,11 +13,16 @@ const tiles = workStack.map(({ id, name, subtitle, tone }) => ({ id, name, subti
 const SWAP_DISTANCE = 300;
 /** Resting tilt of the card, in degrees. */
 const REST_TILT = -4;
+/** Pointer travel in px before the card appears, so a resting cursor shows nothing. */
+const SHOW_DISTANCE = 12;
+/** Seconds the cursor can rest before the card fades and the headline is clear again. */
+const IDLE_HIDE = 1.4;
 
 /**
  * Opening section: the headline, a one-paragraph pitch and the two ways in.
  * On desktop with a mouse, a project tile trails the cursor inside the hero
- * and flips to the next project every ~300px of travel.
+ * and flips to the next project every ~300px of travel. It appears only once the
+ * cursor moves and fades after a short rest, so the headline stays clear.
  */
 export function Hero() {
   const rootRef = useRef(null);
@@ -49,7 +54,10 @@ export function Hero() {
       let clientY = 0;
       let lastX = 0;
       let lastY = 0;
+      let startX = null;
+      let startY = null;
       let settle;
+      let idle;
 
       const local = () => {
         const box = hero.getBoundingClientRect();
@@ -93,6 +101,8 @@ export function Hero() {
 
       const hide = () => {
         inside = false;
+        startX = null;
+        idle?.kill();
         gsap.to(card, { autoAlpha: 0, scale: 0.6, duration: 0.35, ease: "power2.in", overwrite: "auto" });
       };
 
@@ -108,22 +118,33 @@ export function Hero() {
         tiltTo(REST_TILT + gsap.utils.clamp(-10, 10, dx * 0.5));
         settle?.kill();
         settle = gsap.delayedCall(0.12, () => tiltTo(REST_TILT));
+        idle?.kill();
+        idle = gsap.delayedCall(IDLE_HIDE, hide);
         if (travelled > SWAP_DISTANCE) {
           travelled = 0;
           swap();
         }
       };
 
-      const onEnter = (event) => {
-        clientX = event.clientX;
-        clientY = event.clientY;
-        show();
-      };
+      // The card waits for real movement: a cursor that is only resting over
+      // the hero (on load, or after a scroll) must not cover the headline.
       const onMove = (event) => {
         clientX = event.clientX;
         clientY = event.clientY;
-        if (inside) follow();
-        else show();
+        if (inside) {
+          follow();
+          return;
+        }
+        if (startX === null) {
+          startX = clientX;
+          startY = clientY;
+          return;
+        }
+        if (Math.hypot(clientX - startX, clientY - startY) < SHOW_DISTANCE) return;
+        startX = null;
+        show();
+        idle?.kill();
+        idle = gsap.delayedCall(IDLE_HIDE, hide);
       };
       // Scrolling moves the hero under a still cursor; keep the card on it,
       // and hide it once the cursor is no longer over the hero.
@@ -134,13 +155,12 @@ export function Hero() {
         else follow();
       };
 
-      hero.addEventListener("pointerenter", onEnter);
       hero.addEventListener("pointermove", onMove);
       hero.addEventListener("pointerleave", hide);
       window.addEventListener("scroll", onScroll, { passive: true });
       cleanup = () => {
         settle?.kill();
-        hero.removeEventListener("pointerenter", onEnter);
+        idle?.kill();
         hero.removeEventListener("pointermove", onMove);
         hero.removeEventListener("pointerleave", hide);
         window.removeEventListener("scroll", onScroll);
