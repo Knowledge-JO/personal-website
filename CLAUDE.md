@@ -1,6 +1,6 @@
 # Knowledge Okhakumhe: portfolio site
 
-Client-facing site for a backend-focused full-stack engineer who works with startups and agencies as a monthly development partner. Live at https://knowledgejo.vercel.app/ from `main` through Vercel.
+Client-facing site for a backend-focused full-stack engineer who works with startups and agencies as a monthly development partner. Live at https://knowledge-okhakumhe.vercel.app/ from the `live` branch through Vercel; https://knowledgejo.vercel.app/ still serves the older site from `main`.
 
 ## Stack
 

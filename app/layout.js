@@ -1,6 +1,7 @@
 import { Archivo, Playfair } from "next/font/google";
 import "./globals.css";
 import { Chrome } from "./chrome";
+import { SITE_NAME, SITE_URL } from "@/utils/seo";
 
 // Both are variable fonts: Archivo uses its width axis (headlines at 72),
 // Playfair its width and optical size axes (light display words at 120).
@@ -24,53 +25,38 @@ const playfair = Playfair({
  */
 const bootScript = `(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-reveal-all","");d.setAttribute("data-page-ready","")}}catch(e){}setTimeout(function(){d.setAttribute("data-reveal-all","")},4000)})(document.documentElement);`;
 
+const title = "Knowledge Okhakumhe | Backend & AI Development Partner";
+
 const description =
-  "Knowledge Okhakumhe — backend-focused full-stack engineer who helps startups and agencies build, integrate and scale software, including AI features. Paid pilots and monthly retainers, worldwide.";
+  "Backend and AI engineer in Lagos helping startups and agencies worldwide ship APIs, payments and AI features. Start with a paid pilot, then a monthly retainer.";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Knowledge Okhakumhe | Backend & AI Development Partner",
+    default: title,
     template: "%s | Knowledge Okhakumhe",
   },
   description,
-  keywords: [
-    "Knowledge Okhakumhe",
-    "freelance backend engineer",
-    "NestJS developer",
-    "AI integration",
-    "white-label development",
-    "AI infrastructure engineer",
-    "backend engineer",
-    "TypeScript",
-    "NestJS",
-    "Next.js",
-    "PostgreSQL",
-    "Model Context Protocol",
-    "RAG",
-    "pgvector",
-    "full-stack engineer",
-  ],
-  publisher: "Knowledge Okhakumhe",
-  authors: [
-    { name: "Knowledge Okhakumhe", url: "https://knowledgejo.vercel.app/" },
-  ],
-  metadataBase: new URL("https://knowledgejo.vercel.app/"),
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Knowledge Okhakumhe | Backend & AI Development Partner",
+    title,
     description,
-    url: "https://knowledgejo.vercel.app/",
-    siteName: "Knowledge Okhakumhe",
-    images: [{ url: "/thumbnail.png", width: 1200, height: 630 }],
+    url: "/",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Knowledge Okhakumhe | Backend & AI Development Partner",
+    title,
     description,
     creator: "@Knowledge_JO",
-    images: ["/thumbnail.png"],
   },
+  robots: { index: true, follow: true },
   icons: { icon: "/favicon.ico" },
 };
 

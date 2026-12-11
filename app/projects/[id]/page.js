@@ -7,6 +7,8 @@ import { HiArrowNarrowLeft, HiArrowNarrowRight } from "react-icons/hi";
 import { Button } from "@/components/ui/Button";
 import { projects, workStack } from "@/data/projects";
 import { bookCallHref } from "@/data/services";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_NAME, absolute, clip, personSchema } from "@/utils/seo";
 import styles from "./page.module.css";
 
 const TONES = ["emerald", "brass", "ink", "mint", "sand"];
@@ -28,10 +30,51 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const project = projects.find((item) => item.id === id);
   if (!project) return {};
+  const title = `${project.name} case study: ${project.subtitle}`;
+  const description = clip(project.summary);
   return {
-    title: `${project.name}: ${project.subtitle}`,
-    description: project.summary,
+    title,
+    description,
     alternates: { canonical: `/projects/${project.id}` },
+    openGraph: {
+      title,
+      description,
+      url: `/projects/${project.id}`,
+      siteName: SITE_NAME,
+      type: "article",
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+/** schema.org data for one case: the work itself and where it sits on the site. */
+function caseSchema(project) {
+  const url = absolute(`/projects/${project.id}`);
+  return {
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#case`,
+        name: project.name,
+        headline: `${project.name}: ${project.subtitle}`,
+        description: project.summary,
+        url,
+        author: { "@id": absolute("/#person") },
+        about: project.domain,
+        keywords: Object.values(project.stack ?? {}).flat().join(", "),
+        ...(project.imageSrc ? { image: absolute(project.imageSrc) } : {}),
+        ...(project.links?.length ? { sameAs: project.links.map((link) => link.href) } : {}),
+      },
+      personSchema(),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absolute("/") },
+          { "@type": "ListItem", position: 2, name: "Projects", item: absolute("/projects") },
+          { "@type": "ListItem", position: 3, name: project.name, item: url },
+        ],
+      },
+    ],
   };
 }
 
@@ -64,6 +107,7 @@ export default async function CaseStudy({ params }) {
 
   return (
     <article className={styles.page} aria-labelledby="case-title">
+      <JsonLd data={caseSchema(project)} />
       <div className="container">
         <Link href="/projects" className={styles.back}>
           <HiArrowNarrowLeft aria-hidden="true" />
@@ -239,8 +283,8 @@ export default async function CaseStudy({ params }) {
             <Button href={bookCallHref} variant="primary">
               Book a 15-minute call
             </Button>
-            <Button href="/projects" variant="secondary">
-              See all projects
+            <Button href="/#pricing" variant="secondary">
+              See pilot and pricing
             </Button>
           </div>
         </aside>

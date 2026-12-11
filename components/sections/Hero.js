@@ -99,8 +99,9 @@ export function Hero() {
         </h1>
 
         <p className={`para ${styles.lead}`} data-text-reveal="lines">
-          I&apos;m Knowledge, a backend-focused engineer in Lagos. I build the APIs, payments and
-          AI features behind your product, as a monthly development partner.
+          I&apos;m Knowledge, a backend-focused engineer in Lagos working with startups and
+          agencies worldwide. I build the APIs, payments and AI features behind your product,
+          starting with a small paid pilot.
         </p>
 
         <div className={styles.actions}>
