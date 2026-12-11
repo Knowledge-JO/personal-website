@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useRef } from "react";
 import { AiFillGithub } from "react-icons/ai";
 import { BiLinkExternal } from "react-icons/bi";
 import { HiArrowNarrowRight } from "react-icons/hi";
@@ -21,95 +23,71 @@ function tagsFor(project, count = 4) {
 /* ────────────────────────────────────────────────────────────────────────── */
 
 /**
- * A case-study card. `headingAs` sets the name's heading level: "h3" under a
+ * A project card. `headingAs` sets the name's heading level: "h3" under a
  * section's h2 (default), "h2" on a page whose only other heading is the h1.
- * "Read the case study" opens the full write-up in a dialog. Visiting a page
- * with #<project id> in the address opens that project's dialog on load (the
- * home page's work tiles link to /projects#<id>), and so does a later hash
- * change on the same page.
+ * "Read the case study" goes to the project's own page, /projects/<id>.
+ * Older links to /projects#<id> still work: the card for that id sends the
+ * visitor on to the case page.
  */
 export const ProjectCard = ({ project, headingAs: Heading = "h3" }) => {
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
   const titleId = useId();
   const chip = chipLabel(project);
   const tags = tagsFor(project);
+  const href = `/projects/${project.id}`;
 
   useEffect(() => {
     const hash = `#${project.id}`;
-    let frame = 0;
     const check = () => {
-      if (window.location.hash !== hash) return;
-      // Deferred a frame so the dialog opens after hydration, not during it.
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setOpen(true));
+      if (window.location.hash === hash) router.replace(href);
     };
     check();
     window.addEventListener("hashchange", check);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", check);
-    };
-  }, [project.id]);
-
-  const close = useCallback(() => {
-    setOpen(false);
-    if (window.location.hash === `#${project.id}`) {
-      const { pathname, search } = window.location;
-      window.history.replaceState(window.history.state, "", pathname + search);
-    }
-  }, [project.id]);
+    return () => window.removeEventListener("hashchange", check);
+  }, [project.id, href, router]);
 
   return (
-    <>
-      <article
-        id={project.id}
-        className={styles.card}
-        aria-labelledby={titleId}
-        data-cursor-marquee-text="Read case"
-      >
-        {chip ? <p className={styles.chip}>{chip}</p> : null}
+    <article
+      id={project.id}
+      className={styles.card}
+      aria-labelledby={titleId}
+      data-cursor-marquee-text="Read case"
+    >
+      {chip ? <p className={styles.chip}>{chip}</p> : null}
 
-        <Heading id={titleId} className={styles.name}>
-          {project.name}
-        </Heading>
-        <p className={styles.subtitle}>{project.subtitle}</p>
-        <p className={styles.summary}>{project.summary}</p>
+      <Heading id={titleId} className={styles.name}>
+        {project.name}
+      </Heading>
+      <p className={styles.subtitle}>{project.subtitle}</p>
+      <p className={styles.summary}>{project.summary}</p>
 
-        {project.outcome ? (
-          <p className={styles.outcome}>
-            <span className={styles.outcomeLabel}>Result</span>
-            {project.outcome}
-          </p>
-        ) : null}
-
-        {tags.length ? (
-          <ul className={styles.cardTags} aria-label="Built with">
-            {tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-        ) : null}
-
-        <p className={styles.meta}>
-          {project.role}
-          <br />
-          {project.kind}
+      {project.outcome ? (
+        <p className={styles.outcome}>
+          <span className={styles.outcomeLabel}>Result</span>
+          {project.outcome}
         </p>
+      ) : null}
 
-        <button
-          type="button"
-          className={styles.open}
-          onClick={() => setOpen(true)}
-          aria-haspopup="dialog"
-        >
-          Read the case study
-          <span className="srOnly">: {project.name}</span>
-          <HiArrowNarrowRight className={styles.openIcon} aria-hidden="true" />
-        </button>
-      </article>
+      {tags.length ? (
+        <ul className={styles.cardTags} aria-label="Built with">
+          {tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      ) : null}
 
-      <ProjectDossier project={project} open={open} onClose={close} />
-    </>
+      <p className={styles.meta}>
+        {project.role}
+        <br />
+        {project.kind}
+      </p>
+
+      <Link href={href} className={styles.open}>
+        Read the case study
+        <span className="srOnly">: {project.name}</span>
+        <HiArrowNarrowRight className={styles.openIcon} aria-hidden="true" />
+      </Link>
+    </article>
   );
 };
 

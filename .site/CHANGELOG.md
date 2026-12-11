@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11: Case study pages (branch `light-rebrand`)
+
+- Asked for by the owner on 2026-12-11: the "View case" cards in Selected work should open a page of their own. Preview only.
+
+What changed:
+
+- New page for every project at `/projects/<id>`, built only from `data/projects.js`: name and brief, a colour panel in the case's tile colour with role, period, scope and domain, the numbers, problem and approach, engineering highlights, stack, links (or the private-source note), the next case and a call to book a call.
+- Sections with no data (result, picture, links) are left out rather than shown as placeholders. The missing facts are listed under "Needs the owner" in `facts.md`.
+- "View case" on the home page and "Read the case study" on /projects now go to these pages. Old `/projects#<id>` links forward to the matching page. The pop-up write-up on /projects is no longer used.
+
 ## 2026-12-11: Hero animated background (branch `light-rebrand`)
 
 - Asked for by the owner on 2026-12-11: take away the mouse-follow project card in the hero and use an animated background instead. Preview only.

@@ -150,7 +150,7 @@ export function WorkStack() {
             {CARDS.map((card, i) => (
               <li key={card.id} className={styles.item} data-stack-card>
                 <Link
-                  href={`/projects#${card.id}`}
+                  href={`/projects/${card.id}`}
                   className={`${styles.card} ${card.tone}`}
                   data-cursor-marquee-text="View case"
                   aria-labelledby={`${card.id}-stack-name ${card.id}-stack-sub`}

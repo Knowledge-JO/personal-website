@@ -15,9 +15,10 @@ Facts already on the site, and where they come from.
 
 ## Needs the owner
 
-- A client-facing result for each case study (users, transactions, time saved): ChainPaye, Amani, Optimus Gate. Goes in the `outcome` field.
+- A client-facing result for each case study (users, transactions, time saved): ChainPaye, Amani, Optimus Gate, Residence and the Amani MCP layer. Goes in the `outcome` field and shows as "Result" on the case page.
+- A screenshot or short screen recording for each case page (`imageSrc` in `data/projects.js`). Only Sentinel Finance has one.
 - Permission to name each client.
-- Live links or demo videos for the three case studies.
+- Live links or demo videos for the case studies. Every project but Sentinel Finance has none, so its page shows the private-source note.
 - A booking link (Cal.com or Calendly) for `bookingUrl` in `data/services.js`.
 - Whether a custom domain will replace knowledgejo.vercel.app.
 - A testimonial after the first pilot.
