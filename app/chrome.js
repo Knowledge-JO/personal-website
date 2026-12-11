@@ -2,7 +2,6 @@
 import { useScroll, useSpring } from "framer-motion";
 import {
   Backdrop,
-  CrtOverlay,
   CursorGlow,
   Footer,
   Navbar,
@@ -29,7 +28,6 @@ export function Chrome({ children }) {
 
       <Backdrop />
       <CursorGlow />
-      <CrtOverlay />
       <ScrollRail progress={progress} />
 
       <Navbar />

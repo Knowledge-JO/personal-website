@@ -133,7 +133,7 @@ export const ProjectCard = ({ project }) => {
           <span
             className={`chip clip-tag border-none ${a.text} bg-white/[0.04]`}
           >
-            {project.domain.split("·")[0].trim()}
+            {project.serviceLine ?? project.domain.split("·")[0].trim()}
           </span>
         </div>
 
@@ -147,6 +147,17 @@ export const ProjectCard = ({ project }) => {
 
         <p className="mt-4 text-[0.82rem] leading-relaxed text-slate-400">
           {project.summary}
+        </p>
+
+        {project.outcome && (
+          <p className={`mt-4 border-l-2 pl-3 text-[0.82rem] leading-relaxed text-white ${a.border}`}>
+            <span className="hud-label mr-2">Result</span>
+            {project.outcome}
+          </p>
+        )}
+
+        <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-slate-500">
+          {project.role} · {project.kind}
         </p>
 
         <div className="mt-6">
@@ -166,7 +177,7 @@ export const ProjectCard = ({ project }) => {
         </div>
 
         <div className="mt-auto flex items-center gap-2 pt-6 font-mono text-[0.62rem] uppercase tracking-[0.24em] text-slate-500 transition-colors group-hover:text-white">
-          Open dossier
+          Read the case study
           <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
         </div>
       </div>

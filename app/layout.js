@@ -28,16 +28,20 @@ const mono = JetBrains_Mono({
 });
 
 const description =
-  "Knowledge Okhakumhe — AI infrastructure engineer. Model Context Protocol servers, retrieval-augmented memory, prompt compilation, and agent tool surfaces with real permission boundaries. Open to roles worldwide.";
+  "Knowledge Okhakumhe — backend-focused full-stack engineer who helps startups and agencies build, integrate and scale software, including AI features. Paid pilots and monthly retainers, worldwide.";
 
 export const metadata = {
   title: {
-    default: "Knowledge Okhakumhe | AI Infrastructure Engineer",
+    default: "Knowledge Okhakumhe | Backend & AI Development Partner",
     template: "%s | Knowledge Okhakumhe",
   },
   description,
   keywords: [
     "Knowledge Okhakumhe",
+    "freelance backend engineer",
+    "NestJS developer",
+    "AI integration",
+    "white-label development",
     "AI infrastructure engineer",
     "backend engineer",
     "TypeScript",
@@ -55,7 +59,7 @@ export const metadata = {
   ],
   metadataBase: new URL("https://knowledgejo.vercel.app/"),
   openGraph: {
-    title: "Knowledge Okhakumhe | AI Infrastructure Engineer",
+    title: "Knowledge Okhakumhe | Backend & AI Development Partner",
     description,
     url: "https://knowledgejo.vercel.app/",
     siteName: "Knowledge Okhakumhe",
@@ -65,7 +69,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Knowledge Okhakumhe | AI Infrastructure Engineer",
+    title: "Knowledge Okhakumhe | Backend & AI Development Partner",
     description,
     creator: "@Knowledge_JO",
     images: ["/thumbnail.png"],

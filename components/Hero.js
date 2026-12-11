@@ -3,8 +3,8 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { HiArrowNarrowRight } from "react-icons/hi";
 import { profile } from "@/data/profile";
+import { bookCallHref } from "@/data/services";
 import { Counter } from "./Counter";
-import { GlitchText } from "./GlitchText";
 import { RotatingScramble, ScrambleText } from "./ScrambleText";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -45,7 +45,7 @@ export const Hero = () => {
         >
           <span className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.28em] text-neon-lime/80">
             <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-neon-lime" />
-            Available for remote · Worldwide
+            Available for new clients · Worldwide
           </span>
           <span className="hidden h-[1px] w-10 bg-white/15 sm:block" />
           <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-slate-500">
@@ -57,18 +57,14 @@ export const Hero = () => {
           {...rise(0.25)}
           className="mt-9 font-mono text-[0.68rem] uppercase tracking-[0.32em] text-neon-cyan/70"
         >
-          <ScrambleText text="// identity confirmed" trigger="mount" tickMs={26} />
+          <ScrambleText text="// backend · AI · full-stack" trigger="mount" tickMs={26} />
         </motion.p>
 
         <motion.h1
           {...rise(0.4)}
-          className={`mt-4 font-display text-[2.7rem] font-black uppercase leading-[0.86] tracking-tight text-white sm:text-[5.2rem] lg:text-[7.5rem] ${
-            reduce ? "" : "animate-flicker"
-          }`}
+          className="mt-4 font-display text-[2.7rem] font-black uppercase leading-[0.86] tracking-tight text-white sm:text-[5.2rem] lg:text-[7.5rem]"
         >
-          <span className="block">
-            <GlitchText text="Knowledge" />
-          </span>
+          <span className="block">Knowledge</span>
           <span className="block text-stroke">Okhakumhe</span>
         </motion.h1>
 
@@ -86,14 +82,14 @@ export const Hero = () => {
 
         <motion.div {...rise(0.78)} className="mt-11 flex flex-wrap gap-4">
           <Link
-            href="/projects"
+            href={bookCallHref}
             className="btn-neon clip-tag group flex items-center gap-3 px-8 py-4"
           >
-            View selected work
+            Book a 15-minute call
             <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
           </Link>
-          <Link href="/contact" className="btn-ghost clip-tag px-8 py-4">
-            Start a conversation
+          <Link href="/#pricing" className="btn-ghost clip-tag px-8 py-4">
+            See pricing
           </Link>
         </motion.div>
 

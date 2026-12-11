@@ -3,7 +3,7 @@ import { Contact } from "@/components";
 export const metadata = {
   title: "Contact",
   description:
-    "Have a project, a job opening or just a question? Get in touch with Knowledge Okhakumhe. Open to remote or in-person work, worldwide.",
+    "Book a 15-minute call or send a message about your project. Knowledge Okhakumhe works with startups and agencies worldwide on backend, AI integration and full-stack work.",
 };
 
 export default function Page() {

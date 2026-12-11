@@ -8,9 +8,9 @@ import { lockScroll } from "@/utils/scrollLock";
 
 const links = [
   { id: "01", label: "Index", href: "/" },
-  { id: "02", label: "Profile", href: "/#profile" },
+  { id: "02", label: "Services", href: "/#services" },
   { id: "03", label: "Work", href: "/projects" },
-  { id: "04", label: "Stack", href: "/#stack" },
+  { id: "04", label: "Pricing", href: "/#pricing" },
   { id: "05", label: "Contact", href: "/contact" },
 ];
 
@@ -81,7 +81,7 @@ export const Navbar = () => {
                 K.OKHAKUMHE
               </span>
               <span className="mt-1 font-mono text-[0.55rem] tracking-[0.24em] text-neon-cyan/60">
-                ENGINEER
+                BACKEND · AI
               </span>
             </span>
           </Link>

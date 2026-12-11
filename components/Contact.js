@@ -5,6 +5,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { BiSolidPaperPlane } from "react-icons/bi";
 import { ImSpinner9 } from "react-icons/im";
 import { profile } from "@/data/profile";
+import { availability, bookingUrl } from "@/data/services";
 import { InputField } from "./Input";
 import { Socials } from "./Socials";
 import { Reveal } from "./Reveal";
@@ -49,7 +50,7 @@ export const Contact = () => {
         <Reveal>
           <div className="flex items-center gap-3">
             <span className="h-[1px] w-8 bg-neon-cyan/50" />
-            <span className="hud-label">say hello</span>
+            <span className="hud-label">start a project</span>
           </div>
         </Reveal>
 
@@ -65,10 +66,10 @@ export const Contact = () => {
 
         <Reveal delay={0.16}>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-slate-400">
-            Have an idea you want to bring to life, a job you think I&apos;d be
-            great for, or just a question? I&apos;d love to hear from you. You
-            don&apos;t need to know the technical details. Just tell me what you
-            have in mind.
+            Tell me what you&apos;re building and what&apos;s slowing it down.
+            I&apos;ll reply by email, and if it sounds like a fit we&apos;ll
+            book a 15-minute call. You don&apos;t need a full spec, just
+            what you have in mind.
           </p>
         </Reveal>
 
@@ -84,17 +85,30 @@ export const Contact = () => {
               </Link>
             </div>
             <div className="bg-void-900/70 p-5">
-              <p className="hud-label">Where I work</p>
+              <p className="hud-label">Time zone</p>
               <p className="mt-2 font-mono text-sm tracking-wide text-slate-200">
-                Remote or in person, worldwide
+                {availability.timezone}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                {availability.overlap}
               </p>
             </div>
             <div className="bg-void-900/70 p-5">
               <p className="hud-label">Availability</p>
               <p className="mt-2 flex items-center gap-2.5 font-mono text-sm tracking-wide text-slate-200">
                 <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-neon-lime" />
-                Open to new jobs and projects
+                Taking on new clients
               </p>
+              {bookingUrl && (
+                <Link
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block font-mono text-xs uppercase tracking-[0.2em] text-neon-cyan/80 underline-offset-4 hover:text-neon-cyan hover:underline"
+                >
+                  Book a 15-minute call
+                </Link>
+              )}
             </div>
           </div>
         </Reveal>

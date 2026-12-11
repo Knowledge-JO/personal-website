@@ -2,6 +2,7 @@ export const projects = [
   {
     id: "amani",
     index: "01",
+    serviceLine: "AI integration",
     name: "AMANI",
     subtitle: "WhatsApp-native AI commerce platform",
     kind: "Full product suite — 6 repositories",
@@ -235,6 +236,7 @@ export const projects = [
   {
     id: "chainpaye",
     index: "05",
+    serviceLine: "Backend engineering",
     name: "ChainPaye",
     subtitle: "WhatsApp-native payments bot",
     kind: "Express backend — 3-engineer team",
@@ -286,6 +288,7 @@ export const projects = [
   {
     id: "optimus-gate",
     index: "06",
+    serviceLine: "Full-stack product",
     name: "Optimus Gate",
     subtitle: "Merchant subscription billing & checkout",
     kind: "Full-stack platform — Turborepo monorepo",
@@ -498,6 +501,15 @@ export const projects = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/**
+ * The three case studies on the home page, one per service line, in the
+ * order the services are listed. Add an `outcome` string to a project (for
+ * example "Handles 2,000 transfers a month") and its card shows it.
+ */
+export const caseStudies = ["chainpaye", "amani", "optimus-gate"].map((id) =>
+  projects.find((p) => p.id === id)
+);
 
 export const accentMap = {
   cyan: {

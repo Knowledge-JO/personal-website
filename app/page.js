@@ -10,23 +10,30 @@ import {
   TechMarquee,
 } from "@/components";
 import { profile } from "@/data/profile";
-import { accentMap, featuredProjects } from "@/data/projects";
-import { BootSequence } from "./boot";
+import { accentMap, caseStudies, projects } from "@/data/projects";
+import {
+  agencies,
+  bookCallHref,
+  packages,
+  pilot,
+  pricingNotes,
+  steps,
+  services,
+  showPrices,
+} from "@/data/services";
 
 const SECTION = "relative mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:py-32";
 
 const spec = [
-  { key: "Designation", value: profile.roles[0] },
-  { key: "Base", value: profile.location },
-  { key: "Focus", value: "MCP · RAG · agent authorisation" },
+  { key: "Role", value: "Backend & AI development partner" },
+  { key: "Base", value: "Lagos, Nigeria · remote worldwide" },
+  { key: "Engagement", value: "Paid pilot, then monthly retainer" },
   { key: "Shipped", value: "7 production systems · solo and team" },
 ];
 
 export default function Home() {
   return (
     <>
-      <BootSequence />
-
       <Hero />
 
       <TechMarquee />
@@ -36,8 +43,8 @@ export default function Home() {
         <SectionHeader
           id="01"
           eyebrow="profile"
-          title="Who you're hiring"
-          lede="I work on the parts of an AI product that quietly decide whether it can be trusted — tool permissions, retrieval boundaries, and the machinery that keeps a model inside the caller's own authority."
+          title="Who you'll work with"
+          lede="One engineer who owns the backend, ships the AI features and keeps the product running, so your team can keep moving without a new hire."
         />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
@@ -57,7 +64,7 @@ export default function Home() {
 
               <div className="relative">
                 <div className="flex items-center justify-between">
-                  <p className="hud-label">operator.spec</p>
+                  <p className="hud-label">At a glance</p>
                   <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-neon-lime" />
                 </div>
 
@@ -79,10 +86,10 @@ export default function Home() {
                 <div className="rule-neon my-6" />
 
                 <Link
-                  href="/contact"
+                  href={bookCallHref}
                   className="group flex items-center justify-between font-mono text-[0.62rem] uppercase tracking-[0.24em] text-neon-cyan/80 transition-colors hover:text-neon-cyan"
                 >
-                  Open a channel
+                  Book a call
                   <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
                 </Link>
               </div>
@@ -91,29 +98,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Capabilities ────────────────────────────────────────────── */}
-      <section id="capabilities" className={SECTION}>
+      {/* ── Services ────────────────────────────────────────────────── */}
+      <section id="services" className={SECTION}>
         <SectionHeader
           id="02"
-          eyebrow="capabilities"
-          title="What I build"
-          lede="Four areas where I have shipped something real, not read a tutorial."
+          eyebrow="services"
+          title="What I can do for you"
+          lede="Three service lines, one engineer. I lead with the backend and add AI features and front-end work on top, so you don't need three people for one feature."
         />
 
-        <RevealGroup className="mt-14 grid gap-5 md:grid-cols-2">
-          {profile.capabilities.map((capability) => {
-            const accent = accentMap[capability.accent];
+        <RevealGroup className="mt-14 grid gap-5 lg:grid-cols-3">
+          {services.map((service) => {
+            const accent = accentMap[service.accent];
 
             return (
-              <RevealItem key={capability.index}>
-                <article className="group panel panel-hover brackets clip-notch relative h-full overflow-hidden p-7">
+              <RevealItem key={service.index}>
+                <article className="group panel panel-hover brackets clip-notch relative flex h-full flex-col overflow-hidden p-7">
                   <div
                     className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent ${accent.from} to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100`}
                   />
 
                   <div className="flex items-baseline justify-between">
                     <span className="font-mono text-[0.62rem] tracking-[0.3em] text-slate-600">
-                      {capability.index}
+                      {service.index}
                     </span>
                     <span
                       className={`h-2 w-2 rotate-45 ${accent.bg} opacity-50 transition-opacity duration-500 group-hover:opacity-100`}
@@ -121,15 +128,31 @@ export default function Home() {
                   </div>
 
                   <h3 className="mt-5 font-display text-xl font-black uppercase tracking-wide text-white">
-                    {capability.title}
+                    {service.title}
                   </h3>
 
-                  <p className="mt-3.5 text-[0.84rem] leading-relaxed text-slate-400">
-                    {capability.body}
+                  <p className={`mt-2 text-[0.9rem] ${accent.text}`}>
+                    {service.lead}
                   </p>
 
-                  <div className="mt-6 flex flex-wrap gap-1.5">
-                    {capability.tags.map((tag) => (
+                  <p className="mt-3.5 text-[0.84rem] leading-relaxed text-slate-400">
+                    {service.body}
+                  </p>
+
+                  <ul className="mt-5 grid gap-2">
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-2.5 text-[0.84rem] leading-snug text-slate-300"
+                      >
+                        <span className={`mt-[0.45rem] h-1 w-1 shrink-0 ${accent.bg}`} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
+                    {service.tags.map((tag) => (
                       <span key={tag} className="chip clip-tag">
                         {tag}
                       </span>
@@ -142,17 +165,17 @@ export default function Home() {
         </RevealGroup>
       </section>
 
-      {/* ── Selected work ───────────────────────────────────────────── */}
+      {/* ── Case studies ────────────────────────────────────────────── */}
       <section id="work" className={SECTION}>
         <SectionHeader
           id="03"
-          eyebrow="selected work"
-          title="Systems, not screenshots"
-          lede="Flagship AI systems first — then the platforms around them. Open a dossier for the problem, the approach, and the decisions I would defend in review. Team work is labelled as such."
+          eyebrow="case studies"
+          title="Work I've shipped"
+          lede="One case study for each service line. Each one covers the problem, what I built, the stack and the decisions behind it. Team work is labelled as such."
         />
 
         <RevealGroup className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {featuredProjects.map((project) => (
+          {caseStudies.map((project) => (
             <RevealItem key={project.id}>
               <ProjectCard project={project} />
             </RevealItem>
@@ -165,9 +188,147 @@ export default function Home() {
               href="/projects"
               className="btn-neon clip-tag group flex items-center gap-3 px-8 py-4"
             >
-              Read the full dossiers
+              See all {projects.length} projects
               <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
             </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ── How I work and pricing ──────────────────────────────────── */}
+      <section id="pricing" className={SECTION}>
+        <SectionHeader
+          id="04"
+          eyebrow="how I work · pricing"
+          title="Start small, then stay"
+          lede="Every engagement starts with a small paid pilot, so you can see how I work before you commit. If it goes well, I stay on as your monthly development partner."
+        />
+
+        <RevealGroup className="mt-14 grid gap-px border border-white/[0.06] md:grid-cols-3">
+          {steps.map((item) => (
+            <RevealItem key={item.step}>
+              <div className="h-full bg-void-900/70 p-7">
+                <span className="font-mono text-[0.58rem] tracking-[0.24em] text-neon-magenta/60">
+                  {item.step}
+                </span>
+                <h3 className="mt-3 font-display text-base font-bold uppercase tracking-wider text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[0.84rem] leading-relaxed text-slate-400">
+                  {item.body}
+                </p>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+
+        <Reveal delay={0.08}>
+          <div className="panel brackets clip-hud relative mt-10 flex flex-col gap-5 overflow-hidden p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+            <div className="grid-fine pointer-events-none absolute inset-0 opacity-30" />
+            <div className="relative">
+              <p className="hud-label">Step one</p>
+              <h3 className="mt-3 font-display text-2xl font-black uppercase tracking-wide text-white">
+                {pilot.name}
+              </h3>
+              <p className="mt-2 max-w-xl text-[0.9rem] leading-relaxed text-slate-400">
+                {pilot.body}
+              </p>
+            </div>
+            <div className="relative sm:text-right">
+              <p className="font-display text-3xl font-black tabular-nums text-neon-cyan">
+                {showPrices ? pilot.price : "Priced on a call"}
+              </p>
+              <p className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-slate-500">
+                {pilot.cadence}
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <RevealGroup className="mt-5 grid gap-5 lg:grid-cols-3">
+          {packages.map((pkg) => (
+            <RevealItem key={pkg.name}>
+              <article
+                className={`panel brackets clip-notch relative flex h-full flex-col overflow-hidden p-7 ${
+                  pkg.highlight ? "border-neon-cyan/40" : ""
+                }`}
+              >
+                {pkg.highlight && (
+                  <span className="chip clip-tag absolute right-5 top-5 border-neon-cyan/40 text-neon-cyan">
+                    Start here
+                  </span>
+                )}
+                <p className="hud-label">Monthly retainer</p>
+                <h3 className="mt-3 pr-24 font-display text-lg font-black uppercase leading-tight tracking-wide text-white">
+                  {pkg.name}
+                </h3>
+                <p className="mt-5 font-display text-3xl font-black tabular-nums text-white">
+                  {showPrices ? pkg.price : "Priced on a call"}
+                </p>
+                <p className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-slate-500">
+                  {pkg.cadence}
+                </p>
+                <div className="rule-neon my-6" />
+                <ul className="grid gap-2.5">
+                  {pkg.includes.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-2.5 text-[0.86rem] leading-snug text-slate-300"
+                    >
+                      <span className="mt-[0.45rem] h-1 w-1 shrink-0 bg-neon-cyan" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+
+        <Reveal delay={0.1}>
+          <div className="mt-8 grid gap-2">
+            {pricingNotes.map((note) => (
+              <p key={note} className="text-[0.82rem] leading-relaxed text-slate-500">
+                {note}
+              </p>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href={bookCallHref}
+              className="btn-neon clip-tag group flex items-center gap-3 px-8 py-4"
+            >
+              Book a 15-minute call
+              <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ── Agencies ────────────────────────────────────────────────── */}
+      <section id="agencies" className={SECTION}>
+        <Reveal y={40}>
+          <div className="panel brackets clip-hud relative grid gap-10 overflow-hidden p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+            <div className="grid-fine pointer-events-none absolute inset-0 opacity-30" />
+            <div className="relative">
+              <p className="hud-label">05 · for agencies</p>
+              <h2 className="mt-5 font-display text-3xl font-black uppercase leading-[1.05] tracking-wide text-white sm:text-4xl">
+                {agencies.title}
+              </h2>
+              <p className="mt-5 text-sm leading-relaxed text-slate-400 sm:text-base">
+                {agencies.body}
+              </p>
+            </div>
+            <ul className="relative grid content-center gap-4">
+              {agencies.points.map((point) => (
+                <li
+                  key={point}
+                  className="flex gap-3 border-l border-neon-violet/40 pl-4 text-[0.92rem] leading-relaxed text-slate-300"
+                >
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </section>
@@ -175,7 +336,7 @@ export default function Home() {
       {/* ── Principles ──────────────────────────────────────────────── */}
       <section id="principles" className={SECTION}>
         <SectionHeader
-          id="04"
+          id="06"
           eyebrow="engineering principles"
           title="How I make decisions"
           lede="The rules I apply before anyone asks me to."
@@ -205,7 +366,7 @@ export default function Home() {
       {/* ── Stack ───────────────────────────────────────────────────── */}
       <section id="stack" className={SECTION}>
         <SectionHeader
-          id="05"
+          id="07"
           eyebrow="technology"
           title="Working stack"
           lede="Tools I have used in production, grouped by where they sit in the system."
@@ -248,27 +409,28 @@ export default function Home() {
             />
 
             <div className="relative">
-              <p className="hud-label">open channel</p>
+              <p className="hud-label">next step</p>
 
               <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl font-black uppercase leading-[1.06] tracking-wide text-white sm:text-4xl lg:text-5xl">
-                Need an agent that transacts inside{" "}
+                Have a backlog that needs a{" "}
                 <span className="text-neon-cyan text-glow-cyan">
-                  real permissions
+                  backend engineer
                 </span>
                 ?
               </h2>
 
               <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-slate-400">
-                Open to backend, AI-platform and full-stack roles — remote or
-                on-site, worldwide. I read everything that comes through.
+                Book a 15-minute call and tell me what you&apos;re building.
+                Calls run from 3 to 5 PM Lagos time, which is morning in New
+                York and afternoon in London.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <Link
-                  href="/contact"
+                  href={bookCallHref}
                   className="btn-neon clip-tag group flex items-center gap-3 px-8 py-4"
                 >
-                  Start a conversation
+                  Book a 15-minute call
                   <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
                 </Link>
                 <Link
