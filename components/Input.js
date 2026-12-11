@@ -1,47 +1,45 @@
-"use client";
-import { useId, useState } from "react";
+import { useId } from "react";
+import styles from "./Input.module.css";
 
+/**
+ * A labelled form field. The label sits above the field; pass `textarea`
+ * for a multi-line message box. Fields are required unless `required={false}`
+ * is passed, and any other prop goes straight to the input or textarea.
+ */
 export const InputField = ({
   type = "text",
   name,
   label,
   placeholder,
   textarea = false,
+  hint,
+  className = "",
   ...rest
 }) => {
   const id = useId();
-  const [focused, setFocused] = useState(false);
+  const hintId = hint ? `${id}-hint` : undefined;
   const Tag = textarea ? "textarea" : "input";
 
   return (
-    <div className="relative">
-      <label
-        htmlFor={id}
-        className="mb-2 block font-mono text-[0.6rem] uppercase tracking-[0.24em] text-slate-500"
-      >
-        <span className={focused ? "text-neon-cyan" : undefined}>
-          {label || placeholder}
-        </span>
+    <div className={[styles.field, className].filter(Boolean).join(" ")}>
+      <label htmlFor={id} className={styles.label}>
+        {label || placeholder}
       </label>
-
-      <div className="relative">
-        <Tag
-          id={id}
-          name={name}
-          type={textarea ? undefined : type}
-          placeholder={placeholder}
-          required
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          className="clip-tag w-full border border-white/10 bg-void-900/70 px-4 py-3.5 text-sm tracking-wide text-slate-100 outline-none transition-colors duration-300 placeholder:text-slate-600 focus:border-neon-cyan/60"
-          {...rest}
-        />
-        <span
-          className={`pointer-events-none absolute bottom-0 left-0 h-[1px] bg-gradient-to-r from-neon-cyan to-neon-magenta transition-all duration-500 ${
-            focused ? "w-full" : "w-0"
-          }`}
-        />
-      </div>
+      <Tag
+        id={id}
+        name={name}
+        type={textarea ? undefined : type}
+        placeholder={placeholder}
+        required
+        aria-describedby={hintId}
+        className={textarea ? `${styles.control} ${styles.textarea}` : styles.control}
+        {...rest}
+      />
+      {hint ? (
+        <p id={hintId} className={styles.hint}>
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 };

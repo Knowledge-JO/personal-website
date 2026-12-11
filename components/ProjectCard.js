@@ -1,380 +1,349 @@
 "use client";
-import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-} from "framer-motion";
-import { BiLinkExternal } from "react-icons/bi";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AiFillGithub } from "react-icons/ai";
+import { BiLinkExternal } from "react-icons/bi";
 import { HiArrowNarrowRight } from "react-icons/hi";
-import { accentMap } from "@/data/projects";
-import { GlitchOnHover } from "./GlitchText";
+import { IoClose } from "react-icons/io5";
+import { Button } from "./ui/Button";
+import { useSmoothScroll } from "./SmoothScroll";
+import styles from "./ProjectCard.module.css";
 
-const EASE = [0.16, 1, 0.3, 1];
+/** Pale tints for cards without a screenshot, keyed by service line. */
+const TINTS = ["tintCobalt", "tintTeal", "tintViolet"];
+const TINT_BY_SERVICE = {
+  "Backend engineering": "tintCobalt",
+  "AI integration": "tintTeal",
+  "Full-stack product": "tintViolet",
+};
 
-/** Pointer-tracked spotlight shared by both card variants. */
-function useSpotlight() {
-  const reduce = useReducedMotion();
-  const mx = useMotionValue(-9999);
-  const my = useMotionValue(-9999);
-
-  const onMove = (e) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set(e.clientX - r.left);
-    my.set(e.clientY - r.top);
-  };
-
-  const onLeave = () => {
-    mx.set(-9999);
-    my.set(-9999);
-  };
-
-  return { mx, my, onMove, onLeave };
+function tintFor(project) {
+  if (project.serviceLine && TINT_BY_SERVICE[project.serviceLine]) {
+    return TINT_BY_SERVICE[project.serviceLine];
+  }
+  const n = parseInt(project.index, 10);
+  return TINTS[(Number.isNaN(n) ? 0 : n - 1) % TINTS.length];
 }
 
-function Spotlight({ mx, my, rgb }) {
-  const background = useMotionTemplate`radial-gradient(340px circle at ${mx}px ${my}px, rgba(${rgb},0.13), transparent 72%)`;
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-      style={{ background }}
-    />
-  );
+function chipLabel(project) {
+  return project.serviceLine ?? project.domain?.split("·")[0].trim();
 }
 
-function MetricStrip({ metrics, accent, dense = false }) {
-  const a = accentMap[accent];
-
+/** Abstract stacked bars, drawn in CSS, for projects with no screenshot. */
+function Placeholder() {
   return (
-    <div
-      className={`grid gap-px border border-white/[0.06] bg-white/[0.03] ${
-        dense ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-      }`}
-    >
-      {metrics.map((m) => (
-        <div
-          key={m.label}
-          className="flex flex-col gap-1 bg-void-900/70 px-3 py-3 transition-colors duration-500 group-hover:bg-void-800/70"
-        >
-          <span
-            className={`font-display text-lg font-black leading-none tabular-nums ${a.text}`}
-          >
-            {m.value}
-          </span>
-          <span className="font-mono text-[0.55rem] uppercase leading-tight tracking-[0.14em] text-slate-500">
-            {m.label}
-          </span>
-        </div>
-      ))}
+    <div className={styles.placeholder} aria-hidden="true">
+      <span />
+      <span />
+      <span />
+      <span />
+      <span />
     </div>
   );
 }
 
-function LinkRow({ links }) {
-  if (!links?.length) return null;
+/* ────────────────────────────────────────────────────────────────────────── */
+/* Card                                                                      */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * A case-study card. `headingAs` sets the name's heading level: "h3" under a
+ * section's h2 (default), "h2" on a page whose only other heading is the h1.
+ * "Read the case study" opens the full write-up in a
+ * dialog. Visiting a page with #<project id> in the address opens that
+ * project's dialog on load, so /projects#amani links shared before the
+ * redesign still land on the right project.
+ */
+export const ProjectCard = ({ project, headingAs: Heading = "h3" }) => {
+  const [open, setOpen] = useState(false);
+  const titleId = useId();
+  const chip = chipLabel(project);
+
+  useEffect(() => {
+    if (window.location.hash !== `#${project.id}`) return;
+    // Deferred a frame so the dialog opens after hydration, not during it.
+    const frame = requestAnimationFrame(() => setOpen(true));
+    return () => cancelAnimationFrame(frame);
+  }, [project.id]);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    if (window.location.hash === `#${project.id}`) {
+      const { pathname, search } = window.location;
+      window.history.replaceState(window.history.state, "", pathname + search);
+    }
+  }, [project.id]);
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {links.map((l) => (
-        <Link
-          key={l.href}
-          href={l.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-ghost clip-tag flex items-center gap-2 px-4 py-2"
-        >
-          {l.type === "github" ? (
-            <AiFillGithub className="text-sm" />
+    <>
+      <article id={project.id} className={styles.card} aria-labelledby={titleId}>
+        <div className={`${styles.thumb} ${styles[tintFor(project)]}`}>
+          {project.imageSrc ? (
+            <Image
+              src={project.imageSrc}
+              alt=""
+              fill
+              sizes="(min-width: 1000px) 380px, (min-width: 620px) 50vw, 100vw"
+              className={styles.thumbImage}
+            />
           ) : (
-            <BiLinkExternal className="text-sm" />
+            <Placeholder />
           )}
-          {l.label}
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-/* ────────────────────────────────────────────────────────────────────────── */
-/* Compact card — used in the "Selected Work" grid on the landing page        */
-/* ────────────────────────────────────────────────────────────────────────── */
-
-export const ProjectCard = ({ project }) => {
-  const a = accentMap[project.accent] ?? accentMap.cyan;
-  const { mx, my, onMove, onLeave } = useSpotlight();
-
-  const chips = Object.values(project.stack).flat().slice(0, 6);
-
-  return (
-    <Link
-      href={`/projects#${project.id}`}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className="group panel panel-hover brackets clip-notch relative block h-full overflow-hidden p-6 sm:p-7"
-    >
-      <Spotlight mx={mx} my={my} rgb={a.rgb} />
-
-      <div
-        className={`absolute inset-x-0 top-0 h-[2px] scale-x-0 bg-gradient-to-r from-transparent ${a.from} to-transparent opacity-0 transition-all duration-700 group-hover:scale-x-100 group-hover:opacity-100`}
-      />
-
-      <div className="relative flex h-full flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <span className="font-mono text-[0.62rem] tracking-[0.3em] text-slate-600">
-            {project.index}
-          </span>
-          <span
-            className={`chip clip-tag border-none ${a.text} bg-white/[0.04]`}
-          >
-            {project.serviceLine ?? project.domain.split("·")[0].trim()}
-          </span>
+          {chip ? <span className={styles.chip}>{chip}</span> : null}
         </div>
 
-        <h3 className="mt-5 font-display text-2xl font-black uppercase tracking-wide text-white">
-          <GlitchOnHover text={project.name} />
-        </h3>
+        <div className={styles.body}>
+          <Heading id={titleId} className={styles.name}>
+            {project.name}
+          </Heading>
+          <p className={styles.subtitle}>{project.subtitle}</p>
+          <p className={styles.summary}>{project.summary}</p>
 
-        <p className={`mt-1.5 font-mono text-[0.7rem] tracking-wider ${a.text}`}>
-          {project.subtitle}
-        </p>
+          {project.outcome ? (
+            <p className={styles.outcome}>
+              <span className={styles.outcomeLabel}>Result</span>
+              {project.outcome}
+            </p>
+          ) : null}
 
-        <p className="mt-4 text-[0.82rem] leading-relaxed text-slate-400">
-          {project.summary}
-        </p>
-
-        {project.outcome && (
-          <p className={`mt-4 border-l-2 pl-3 text-[0.82rem] leading-relaxed text-white ${a.border}`}>
-            <span className="hud-label mr-2">Result</span>
-            {project.outcome}
+          <p className={styles.meta}>
+            {project.role} · {project.kind}
           </p>
-        )}
 
-        <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-slate-500">
-          {project.role} · {project.kind}
-        </p>
-
-        <div className="mt-6">
-          <MetricStrip
-            metrics={project.metrics.slice(0, 3)}
-            accent={project.accent}
-            dense
-          />
+          <button
+            type="button"
+            className={styles.open}
+            onClick={() => setOpen(true)}
+            aria-haspopup="dialog"
+          >
+            Read the case study
+            <span className="srOnly">: {project.name}</span>
+            <HiArrowNarrowRight className={styles.openIcon} aria-hidden="true" />
+          </button>
         </div>
+      </article>
 
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {chips.map((c) => (
-            <span key={c} className="chip clip-tag">
-              {c}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-auto flex items-center gap-2 pt-6 font-mono text-[0.62rem] uppercase tracking-[0.24em] text-slate-500 transition-colors group-hover:text-white">
-          Read the case study
-          <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
-        </div>
-      </div>
-    </Link>
+      <ProjectDossier project={project} open={open} onClose={close} />
+    </>
   );
 };
 
 /* ────────────────────────────────────────────────────────────────────────── */
-/* Full dossier — used on /projects                                           */
+/* Dossier dialog                                                            */
 /* ────────────────────────────────────────────────────────────────────────── */
 
-export const ProjectDossier = ({ project, defaultOpen = false }) => {
-  const a = accentMap[project.accent] ?? accentMap.cyan;
-  const [open, setOpen] = useState(defaultOpen);
-  const { mx, my, onMove, onLeave } = useSpotlight();
+/**
+ * The full write-up for one project in a native modal <dialog>: the browser
+ * traps focus, Escape closes it and focus returns to the button that opened
+ * it. Controlled: pass `open`, and an `onClose` that sets it back to false.
+ */
+export const ProjectDossier = ({ project, open = false, onClose }) => {
+  const ref = useRef(null);
+  const lenisRef = useSmoothScroll();
+  const titleId = useId();
+  const summaryId = useId();
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+
+    if (!open) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+
+    if (!dialog.open) dialog.showModal();
+    // Lenis drives the page scroll; keep the page behind the dialog still.
+    // The dialog itself carries data-lenis-prevent, so it scrolls natively.
+    const lenis = lenisRef.current;
+    lenis?.stop();
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = previous;
+      lenis?.start();
+    };
+  }, [open, lenisRef]);
+
+  // Native close (Escape, the close button, a backdrop click) reports back.
+  const handleClose = () => onClose?.();
+
+  // The dialog fills the viewport; a click on it outside the panel closes it.
+  const handleClick = (event) => {
+    if (event.target === ref.current) ref.current.close();
+  };
+
+  const metrics = project.metrics ?? [];
+  const highlights = project.highlights ?? [];
+  const stack = Object.entries(project.stack ?? {});
+  const links = project.links ?? [];
 
   return (
-    <article
-      id={project.id}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className="group panel panel-hover brackets clip-hud relative scroll-mt-28 overflow-hidden"
+    <dialog
+      ref={ref}
+      className={styles.dialog}
+      aria-labelledby={titleId}
+      aria-describedby={summaryId}
+      onClose={handleClose}
+      onClick={handleClick}
+      data-lenis-prevent
     >
-      <Spotlight mx={mx} my={my} rgb={a.rgb} />
-
-      <div
-        className={`absolute left-0 top-0 h-full w-[2px] ${a.bg} opacity-30 transition-opacity duration-500 group-hover:opacity-100`}
-      />
-
-      <div className="relative p-6 sm:p-9 lg:p-11">
-        {/* Header */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[0.62rem] tracking-[0.3em] text-slate-600">
-                {project.index}
-              </span>
-              <span className="h-[1px] w-6 bg-white/15" />
-              <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-slate-500">
-                {project.kind}
-              </span>
-              {project.flagship && (
-                <span className="chip clip-tag border-neon-cyan/40 text-neon-cyan">
-                  Flagship
-                </span>
-              )}
-            </div>
-
-            <h2 className="mt-4 font-display text-3xl font-black uppercase leading-none tracking-wide text-white sm:text-4xl lg:text-5xl">
-              <GlitchOnHover text={project.name} />
-            </h2>
-
-            <p
-              className={`mt-3 font-mono text-xs tracking-[0.14em] sm:text-sm ${a.text}`}
+      {open ? (
+        <div className={styles.panel}>
+          <div className={styles.panelBar}>
+            <span className={styles.panelKind}>{chipLabel(project)}</span>
+            <button
+              type="button"
+              className={styles.close}
+              onClick={() => ref.current?.close()}
+              aria-label={`Close the ${project.name} case study`}
             >
-              {project.subtitle}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-slate-500">
-              <span>
-                <span className="text-slate-600">Role /</span> {project.role}
-              </span>
-              <span>
-                <span className="text-slate-600">Period /</span> {project.period}
-              </span>
-              <span>
-                <span className="text-slate-600">Domain /</span> {project.domain}
-              </span>
-            </div>
+              <IoClose aria-hidden="true" />
+            </button>
           </div>
 
-          {project.imageSrc && (
-            <div className="relative w-full shrink-0 overflow-hidden border border-white/10 lg:w-64">
+          <header className={styles.head}>
+            <h2 id={titleId} className={styles.dossierName}>
+              {project.name}
+            </h2>
+            <p className={styles.dossierSubtitle}>{project.subtitle}</p>
+
+            <dl className={styles.facts}>
+              <div>
+                <dt>Role</dt>
+                <dd>{project.role}</dd>
+              </div>
+              <div>
+                <dt>Period</dt>
+                <dd>{project.period}</dd>
+              </div>
+              <div>
+                <dt>Scope</dt>
+                <dd>{project.kind}</dd>
+              </div>
+              {project.domain ? (
+                <div>
+                  <dt>Domain</dt>
+                  <dd>{project.domain}</dd>
+                </div>
+              ) : null}
+            </dl>
+          </header>
+
+          {project.imageSrc ? (
+            <div className={styles.dossierImage}>
               <Image
                 src={project.imageSrc}
                 alt={`${project.name} interface`}
-                width={512}
-                height={320}
-                sizes="(min-width: 1024px) 256px, 100vw"
-                className="h-40 w-full object-cover opacity-50 saturate-50 transition-all duration-700 group-hover:opacity-90 group-hover:saturate-100 lg:h-36"
+                width={1200}
+                height={675}
+                sizes="(min-width: 880px) 800px, 100vw"
               />
-              <div
-                className={`pointer-events-none absolute inset-0 bg-gradient-to-tr ${a.from} to-transparent mix-blend-overlay`}
-              />
-              <div className="scanlines pointer-events-none absolute inset-0" />
             </div>
-          )}
-        </div>
+          ) : null}
 
-        <p className="mt-7 max-w-4xl text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-          {project.summary}
-        </p>
+          <p id={summaryId} className={styles.lead}>
+            {project.summary}
+          </p>
 
-        <div className="mt-7">
-          <MetricStrip metrics={project.metrics} accent={project.accent} />
-        </div>
+          {project.outcome ? (
+            <p className={styles.outcome}>
+              <span className={styles.outcomeLabel}>Result</span>
+              {project.outcome}
+            </p>
+          ) : null}
 
-        {/* Stack */}
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {Object.entries(project.stack).map(([group, items]) => (
-            <div key={group}>
-              <p className="hud-label mb-2.5">{group}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {items.map((item) => (
-                  <span key={item} className="chip clip-tag">
-                    {item}
-                  </span>
+          {metrics.length ? (
+            <section className={styles.block}>
+              <h3 className={styles.blockTitle}>By the numbers</h3>
+              <ul className={styles.metrics}>
+                {metrics.map((m) => (
+                  <li key={m.label}>
+                    <span className={styles.metricValue}>{m.value}</span>
+                    <span className={styles.metricLabel}>{m.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {project.problem || project.approach ? (
+            <div className={styles.twoUp}>
+              {project.problem ? (
+                <section className={styles.block}>
+                  <h3 className={styles.blockTitle}>The problem</h3>
+                  <p className={styles.prose}>{project.problem}</p>
+                </section>
+              ) : null}
+              {project.approach ? (
+                <section className={styles.block}>
+                  <h3 className={styles.blockTitle}>The approach</h3>
+                  <p className={styles.prose}>{project.approach}</p>
+                </section>
+              ) : null}
+            </div>
+          ) : null}
+
+          {highlights.length ? (
+            <section className={styles.block}>
+              <h3 className={styles.blockTitle}>Engineering highlights</h3>
+              <ul className={styles.highlights}>
+                {highlights.map((h) => (
+                  <li key={h.title}>
+                    <h4 className={styles.highlightTitle}>{h.title}</h4>
+                    <p className={styles.prose}>{h.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {stack.length ? (
+            <section className={styles.block}>
+              <h3 className={styles.blockTitle}>Stack</h3>
+              <dl className={styles.stack}>
+                {stack.map(([group, items]) => (
+                  <div key={group} className={styles.stackGroup}>
+                    <dt>{group}</dt>
+                    <dd>
+                      <ul className={styles.tags}>
+                        {items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
+          <div className={styles.foot}>
+            {links.length ? (
+              <div className={styles.links}>
+                {links.map((l, i) => (
+                  <Button
+                    key={l.href}
+                    href={l.href}
+                    size="small"
+                    variant={i === 0 ? "primary" : "secondary"}
+                    icon={l.type === "github" ? <AiFillGithub /> : <BiLinkExternal />}
+                    aria-label={`${l.label}: ${project.name} (opens in a new tab)`}
+                  >
+                    {l.label}
+                  </Button>
                 ))}
               </div>
-            </div>
-          ))}
+            ) : (
+              <p className={styles.private}>
+                No public links for this one. Source access is available on
+                request during a technical conversation.
+              </p>
+            )}
+          </div>
         </div>
-
-        {/* Toggle */}
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            className="btn-neon clip-tag flex items-center gap-2.5 px-5 py-3"
-          >
-            {open ? "Collapse breakdown" : "Read the breakdown"}
-            <motion.span
-              animate={{ rotate: open ? 90 : 0 }}
-              transition={{ duration: 0.4, ease: EASE }}
-              className="inline-flex"
-            >
-              <HiArrowNarrowRight className="text-base" />
-            </motion.span>
-          </button>
-
-          <LinkRow links={project.links} />
-        </div>
-
-        {/* Expandable body */}
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              key="body"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.55, ease: EASE }}
-              className="overflow-hidden"
-            >
-              <div className="mt-9 grid gap-9">
-                <div className="rule-neon" />
-
-                <div className="grid gap-7 lg:grid-cols-2">
-                  <div>
-                    <p className="hud-label">The problem</p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                      {project.problem}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="hud-label">The approach</p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                      {project.approach}
-                    </p>
-                  </div>
-                </div>
-
-                <div>
-                  <p className="hud-label">Engineering highlights</p>
-                  <div className="mt-4 grid gap-px border border-white/[0.06] sm:grid-cols-2">
-                    {project.highlights.map((h, i) => (
-                      <motion.div
-                        key={h.title}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.06 * i, duration: 0.5, ease: EASE }}
-                        className="group/hl relative bg-void-900/70 p-5 transition-colors duration-400 hover:bg-void-800/80"
-                      >
-                        <span
-                          className={`absolute left-0 top-0 h-full w-[1px] ${a.bg} opacity-0 transition-opacity duration-400 group-hover/hl:opacity-70`}
-                        />
-                        <div className="flex items-baseline gap-2.5">
-                          <span className="font-mono text-[0.58rem] tracking-[0.2em] text-slate-600">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-                            {h.title}
-                          </h4>
-                        </div>
-                        <p className="mt-2.5 pl-8 text-[0.8rem] leading-relaxed text-slate-400">
-                          {h.body}
-                        </p>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </article>
+      ) : null}
+    </dialog>
   );
 };

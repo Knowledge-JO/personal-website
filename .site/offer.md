@@ -66,4 +66,4 @@ White-label backend and full-stack work under the agency's brand: their process,
 ## Switches
 
 - `showPrices`: set to `false` to hide every figure and show "Priced on a call".
-- `bookingUrl`: empty for now, so every "Book a call" button goes to `/contact`.
+- `bookingUrl`: empty for now, so every "Book a call" button goes to the contact section on the home page (`/#contact`).

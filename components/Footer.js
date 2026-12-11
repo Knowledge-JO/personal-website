@@ -1,39 +1,41 @@
-"use client";
-import Link from "next/link";
 import { profile } from "@/data/profile";
-import { Socials } from "./Socials";
+import styles from "./Footer.module.css";
+
+const links = [
+  { label: "GitHub", href: profile.socials.github, external: true },
+  { label: "LinkedIn", href: profile.socials.linkedin, external: true },
+  { label: "Email", href: `mailto:${profile.email}`, external: false },
+];
 
 export const Footer = () => (
-  <footer className="relative border-t border-neon-cyan/10 bg-void-950/60">
-    <div className="rule-neon opacity-60" />
+  <footer className={styles.footer}>
+    <div className={`container ${styles.inner}`}>
+      <div className={styles.row}>
+        <p className={styles.place}>
+          {profile.name} · Lagos, Nigeria · working worldwide
+        </p>
 
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-      <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="hud-label">thanks for stopping by</p>
-          <p className="mt-3 font-display text-2xl font-black uppercase tracking-wide text-white">
-            Let&apos;s build something
-            <span className="text-neon-cyan"> cool</span>.
-          </p>
-          <Link
-            href={`mailto:${profile.email}`}
-            className="mt-3 inline-block font-mono text-xs tracking-widest text-slate-400 underline-offset-4 transition-colors hover:text-neon-cyan hover:underline"
-          >
-            {profile.email}
-          </Link>
-        </div>
-
-        <Socials />
+        <ul className={styles.links}>
+          {links.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                className={styles.link}
+                {...(link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {link.label}
+                {link.external ? <span className="srOnly"> (opens in a new tab)</span> : null}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className="mt-10 flex flex-col gap-3 border-t border-white/5 pt-6 font-mono text-[0.62rem] tracking-[0.18em] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
-        <span>© {new Date().getFullYear()} {profile.name.toUpperCase()}</span>
-        <span className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-neon-lime" />
-          Taking on new clients · Worldwide
-        </span>
-        <span>Built with Next.js · Deployed on Vercel</span>
-      </div>
+      <p className={styles.copyright}>
+        © {new Date().getFullYear()} {profile.name}
+      </p>
     </div>
   </footer>
 );

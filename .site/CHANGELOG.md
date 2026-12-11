@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-11: Light Cobalt rebrand (branch `light-rebrand`)
+
+- Approved by the owner on 2026-12-11 (direction and new packages).
+
+What changed:
+
+- New light brand: white background, cobalt accent, Inter Tight and Inter. Tokens in `app/globals.css`.
+- Tailwind removed; every component now has its own CSS Module. Shared `Button` in `components/ui/`.
+- One home page: hero, services, selected work, pricing, agencies, call to action, contact.
+- Hero 3D scene (three and @react-three/fiber): a slowly turning sphere of linked points that leans toward the cursor; still frame under reduced motion; pauses off screen.
+- Lenis smooth scrolling with in-page anchors.
+- Project write-ups open in an accessible dialog on cards; `/projects#id` opens one directly.
+- Removed: dark neon styling, glitch and scramble text, boot screen, marquee, counters.
+- Packages added: lenis, three, @react-three/fiber. Removed: tailwindcss, postcss, autoprefixer.
+
 Newest first. Each entry gives the date, branch, commit and status.
 
 ## 2026-12-11: Running record and agents

@@ -1,0 +1,5 @@
+.page {
+  /* The nav is sticky and already takes its own space in the flow. */
+  padding-top: clamp(40px, 6vw, 72px);
+  padding-bottom: var(--section-y);
+}

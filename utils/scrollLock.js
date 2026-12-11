@@ -1,10 +1,9 @@
 /**
  * Reference-counted body scroll lock.
  *
- * The boot overlay and the mobile menu both used to write
- * `document.body.style.overflow` directly, so whichever unmounted first
- * unlocked scrolling for the other. Callers now take a lock and call the
- * returned release; the body is only unlocked when the last one lets go.
+ * Callers take a lock and call the returned release; the body is only
+ * unlocked when the last one lets go, so two overlays (the mobile menu and
+ * anything added later) cannot unlock scrolling for each other.
  */
 let locks = 0;
 

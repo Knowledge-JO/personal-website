@@ -8,11 +8,11 @@ export const showPrices = true;
 
 /**
  * Optional scheduling link (Cal.com, Calendly, …). While it is empty, every
- * "Book a call" button goes to the contact page instead.
+ * "Book a call" button goes to the contact form on the home page (/#contact).
  */
 export const bookingUrl = "";
 
-export const bookCallHref = bookingUrl || "/contact";
+export const bookCallHref = bookingUrl || "/#contact";
 
 export const services = [
   {

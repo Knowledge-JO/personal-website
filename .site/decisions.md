@@ -43,3 +43,10 @@ Dated log. Newest decisions are added at the top of the list.
 - Decision: present as one engineer, Knowledge Okhakumhe, not a company or studio.
 - Why: agencies want one trusted engineer for white-label work; the case study write-ups already say sole engineer; and it is faster to launch with no new brand.
 - Alternatives considered: a studio name (implies a team that does not exist and contradicts the write-ups).
+
+## 2026-12-11: Light Cobalt rebrand on CSS Modules
+
+- Context: the owner asked for a complete light rebrand with premium colours and readable fonts, a switch from Tailwind to CSS Modules, and an immersive but simple one-page experience with Lenis and Three.js. Two directions were mocked up (Cobalt; Stone and emerald).
+- Decision: build Cobalt. White background, ink text, one cobalt accent, Inter Tight and Inter. Replace Tailwind with CSS Modules and tokens in `app/globals.css`. Add Lenis and a React Three Fiber hero (a sphere of linked points). Fold the home page into one page with a contact section; keep /projects and /contact routes so shared links still work.
+- This replaces the 2026-12-11 decision to keep the dark neon design.
+- Approved by the owner on 2026-12-11.

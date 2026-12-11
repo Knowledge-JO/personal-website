@@ -6,7 +6,7 @@ Six subagents for working on this portfolio site. The main session coordinates t
 | --- | --- | --- |
 | content-writer | Any client-facing copy changes: hero, services, pricing, case study summaries, contact | data/*.js text, JSX text, .site/facts.md ("Needs the owner") |
 | case-study-researcher | Adding or updating a case study from one of the owner's other repos | data/projects.js entries, .site/facts.md ("Needs the owner") |
-| ui-engineer | Components, layout, Tailwind classes, animation, mobile and accessibility fixes | components/, app/ pages, globals.css, tailwind.config.js |
+| ui-engineer | Components, layout, CSS Modules, motion and 3D, mobile and accessibility fixes | components/, app/ pages, app/globals.css |
 | seo-performance | Metadata, Open Graph image, sitemap, robots, images, fonts, page speed | app/layout.js metadata, page metadata, app/sitemap.js, app/robots.js, public/ images |
 | qa-reviewer | Before every commit, to check build, lint, links, prices, claims and wording | Nothing. Reports a pass or fail checklist. |
 | release-manager | After QA passes, to commit on a feature branch and log the change | Git (feature branches only), .site/CHANGELOG.md, .site/backlog.md |

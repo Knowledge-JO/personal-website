@@ -1,136 +1,102 @@
 "use client";
-import Link from "next/link";
+import { Component } from "react";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
-import { HiArrowNarrowRight } from "react-icons/hi";
-import { profile } from "@/data/profile";
 import { bookCallHref } from "@/data/services";
-import { Counter } from "./Counter";
-import { RotatingScramble, ScrambleText } from "./ScrambleText";
+import { Button } from "./ui/Button";
+import styles from "./Hero.module.css";
+
+// The 3D scene only runs in the browser and loads after the text has painted.
+// Its wrapper already has a fixed size and a CSS glow, so nothing shifts.
+const HeroScene = dynamic(() => import("./HeroScene").then((m) => m.HeroScene), {
+  ssr: false,
+  loading: () => <div className={styles.placeholder} />,
+});
+
+/**
+ * The scene is decoration. If WebGL is missing, the context cannot be created
+ * or the chunk fails to load, R3F rethrows to the nearest boundary; catch it
+ * here so the page keeps working and only the CSS glow remains.
+ */
+class SceneBoundary extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error) {
+    if (process.env.NODE_ENV !== "production") {
+      console.warn("Hero 3D scene disabled:", error);
+    }
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const rise = (delay) => ({
-  initial: { opacity: 0, y: 26, filter: "blur(8px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  transition: { duration: 0.9, delay, ease: EASE },
-});
+const facts = [
+  { label: "Backend", value: "NestJS · Node.js · PostgreSQL" },
+  { label: "AI", value: "Assistants, RAG and MCP servers" },
+  { label: "Calls", value: "3 to 5 PM Lagos · 9 AM New York" },
+];
 
 export const Hero = () => {
   const reduce = useReducedMotion();
 
+  // The headline only slides (it stays visible, so it paints straight away);
+  // the rest fades up just after it. Reduced motion: no movement at all.
+  const enter = (delay, fade = true) => ({
+    initial: fade ? { opacity: 0, y: 14 } : { y: 14 },
+    animate: fade ? { opacity: 1, y: 0 } : { y: 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.7, delay, ease: EASE },
+  });
+
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
-      {/* HUD frame */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-5 hidden sm:block lg:inset-9"
-      >
-        {["left-0 top-0 border-l border-t", "right-0 top-0 border-r border-t", "left-0 bottom-0 border-l border-b", "right-0 bottom-0 border-r border-b"].map(
-          (pos) => (
-            <motion.span
-              key={pos}
-              initial={{ opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5, duration: 0.9, ease: EASE }}
-              className={`absolute h-10 w-10 border-neon-cyan/35 ${pos}`}
-            />
-          )
-        )}
+    <section className={styles.hero} aria-labelledby="hero-title">
+      <div className={`container ${styles.grid}`}>
+        <div className={styles.copy}>
+          <motion.p className={styles.pill} data-enter {...enter(0)}>
+            <span className={styles.dot} aria-hidden="true" />
+            Taking on new clients · working worldwide
+          </motion.p>
+
+          <motion.h1 id="hero-title" className={styles.title} data-enter {...enter(0, false)}>
+            Backend and AI engineering for products that need to ship.
+          </motion.h1>
+
+          <motion.p className={styles.lead} data-enter {...enter(0.08)}>
+            I&apos;m Knowledge, a backend-focused engineer in Lagos. I build the
+            APIs, payments and AI features behind your product, as a monthly
+            development partner.
+          </motion.p>
+
+          <motion.div className={styles.buttons} data-enter {...enter(0.16)}>
+            <Button href={bookCallHref}>Book a 15-minute call</Button>
+            <Button href="/#pricing" variant="secondary">
+              See pricing
+            </Button>
+          </motion.div>
+
+          <motion.dl className={styles.facts} data-enter {...enter(0.24)}>
+            {facts.map((fact) => (
+              <div key={fact.label} className={styles.fact}>
+                <dt className={styles.factLabel}>{fact.label}</dt>
+                <dd className={styles.factValue}>{fact.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+
+        <div className={styles.visual} aria-hidden="true">
+          <SceneBoundary>
+            <HeroScene />
+          </SceneBoundary>
+        </div>
       </div>
-
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-14">
-        <motion.div
-          {...rise(0.1)}
-          className="flex flex-wrap items-center gap-x-4 gap-y-2"
-        >
-          <span className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.28em] text-neon-lime/80">
-            <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-neon-lime" />
-            Available for new clients · Worldwide
-          </span>
-          <span className="hidden h-[1px] w-10 bg-white/15 sm:block" />
-          <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-slate-500">
-            {profile.location}
-          </span>
-        </motion.div>
-
-        <motion.p
-          {...rise(0.25)}
-          className="mt-9 font-mono text-[0.68rem] uppercase tracking-[0.32em] text-neon-cyan/70"
-        >
-          <ScrambleText text="// backend · AI · full-stack" trigger="mount" tickMs={26} />
-        </motion.p>
-
-        <motion.h1
-          {...rise(0.4)}
-          className="mt-4 font-display text-[2.7rem] font-black uppercase leading-[0.86] tracking-tight text-white sm:text-[5.2rem] lg:text-[7.5rem]"
-        >
-          <span className="block">Knowledge</span>
-          <span className="block text-stroke">Okhakumhe</span>
-        </motion.h1>
-
-        <motion.div
-          {...rise(0.6)}
-          className="mt-7 flex flex-col gap-2 border-l border-neon-cyan/30 pl-5 sm:pl-7"
-        >
-          <p className="font-display text-base font-bold uppercase tracking-[0.18em] text-neon-cyan sm:text-xl">
-            <RotatingScramble items={profile.roles} />
-          </p>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-[0.95rem]">
-            {profile.tagline}
-          </p>
-        </motion.div>
-
-        <motion.div {...rise(0.78)} className="mt-11 flex flex-wrap gap-4">
-          <Link
-            href={bookCallHref}
-            className="btn-neon clip-tag group flex items-center gap-3 px-8 py-4"
-          >
-            Book a 15-minute call
-            <HiArrowNarrowRight className="text-base transition-transform duration-500 group-hover:translate-x-1.5" />
-          </Link>
-          <Link href="/#pricing" className="btn-ghost clip-tag px-8 py-4">
-            See pricing
-          </Link>
-        </motion.div>
-
-        {/* Live readout strip */}
-        <motion.div
-          {...rise(0.95)}
-          className="mt-16 grid max-w-3xl grid-cols-2 gap-px border border-white/[0.06] sm:grid-cols-4"
-        >
-          {profile.stats.map((s) => (
-            <div key={s.label} className="bg-void-900/60 px-4 py-4">
-              <p className="font-display text-2xl font-black leading-none tabular-nums text-white">
-                <Counter to={s.value} suffix={s.suffix} />
-              </p>
-              <p className="mt-2 font-mono text-[0.55rem] uppercase leading-tight tracking-[0.16em] text-slate-500">
-                {s.label}
-              </p>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Scroll cue */}
-      {!reduce && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.6, duration: 1 }}
-          className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex"
-        >
-          <span className="font-mono text-[0.55rem] uppercase tracking-[0.3em] text-slate-600">
-            scroll
-          </span>
-          <span className="relative h-14 w-[1px] overflow-hidden bg-white/10">
-            <motion.span
-              className="absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-neon-cyan to-transparent"
-              animate={{ y: [-20, 56] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </span>
-        </motion.div>
-      )}
     </section>
   );
 };

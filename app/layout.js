@@ -1,29 +1,24 @@
-import { Orbitron, Rajdhani, JetBrains_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Chrome } from "./chrome";
 
-// Only the weights the design actually renders are requested. Every
-// `font-display` element in the app carries `font-bold` (700) or
-// `font-black` (900); Rajdhani and JetBrains Mono are never given a weight
-// class, so they only ever render at 400.
-const display = Orbitron({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["700", "900"],
-  variable: "--font-display",
+  weight: ["600", "700"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
-const body = Rajdhani({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-body",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -78,17 +73,17 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#03040a",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${interTight.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="font-sans antialiased">
+      <body>
         <Chrome>{children}</Chrome>
       </body>
     </html>

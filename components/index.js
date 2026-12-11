@@ -1,15 +1,11 @@
-export { Backdrop, CrtOverlay, CursorGlow, ScrollRail } from "./Atmosphere";
+export { Button } from "./ui/Button";
 export { Contact } from "./Contact";
-export { Counter } from "./Counter";
 export { Footer } from "./Footer";
-export { GlitchOnHover, GlitchText } from "./GlitchText";
 export { Hero } from "./Hero";
 export { InputField } from "./Input";
 export { Navbar } from "./Navbar";
-export { Preloader } from "./Preloader";
 export { ProjectCard, ProjectDossier } from "./ProjectCard";
 export { Reveal, RevealGroup, RevealItem } from "./Reveal";
-export { RotatingScramble, ScrambleText } from "./ScrambleText";
 export { SectionHeader } from "./SectionHeader";
-export { SocialRail, Socials } from "./Socials";
-export { TechMarquee } from "./TechMarquee";
+export { SmoothScroll } from "./SmoothScroll";
+export { Socials } from "./Socials";
