@@ -429,6 +429,12 @@
   .section {
     margin-top: 3.5rem;
   }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics li {
+    padding: 1.25rem 1rem;
+  }
   .stackGroup {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
