@@ -1,0 +1,24 @@
+# Facts
+
+## Checked
+
+Facts already on the site, and where they come from.
+
+- ChainPaye: backend engineer, 3-engineer team at CapitaDApps, Nov 2025 to Jan 2026. Source: `data/projects.js`.
+- Amani: sole engineer, Jan to Aug 2026. Source: `data/projects.js`.
+- Optimus Gate: sole engineer, Jun to Jul 2026. Source: `data/projects.js`.
+- Case study service lines: ChainPaye is backend engineering, Amani is AI integration, Optimus Gate is full-stack product. Source: `serviceLine` in `data/projects.js`.
+- Location: Lagos, Nigeria, working worldwide. Source: `data/profile.js`.
+- Time zone: Lagos, UTC+1. Source: `availability` in `data/services.js`.
+- Call overlap: 3 to 5 PM Lagos time, which is 9 to 11 AM in New York and 2 to 4 PM in London in winter. Source: `availability` in `data/services.js`.
+- Public links (GitHub, LinkedIn, X) and the public contact email. Source: `data/profile.js`.
+
+## Needs the owner
+
+- A client-facing result for each case study (users, transactions, time saved): ChainPaye, Amani, Optimus Gate. Goes in the `outcome` field.
+- Permission to name each client.
+- Live links or demo videos for the three case studies.
+- A booking link (Cal.com or Calendly) for `bookingUrl` in `data/services.js`.
+- Whether a custom domain will replace knowledgejo.vercel.app.
+- A testimonial after the first pilot.
+- A new link-preview image. `public/thumbnail.png` still shows the old hero.
