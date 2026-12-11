@@ -6,7 +6,7 @@ import { absolute } from "@/utils/seo";
 import styles from "./page.module.css";
 
 const description =
-  "Nine systems by Knowledge Okhakumhe: a WhatsApp-native AI commerce platform, an MCP agent tool server, a WhatsApp payments bot, billing and property platforms, and more.";
+  "Nine systems by Knowledge Okhakumhe, including a WhatsApp AI commerce platform, an MCP agent tool server, a payments bot and a billing platform.";
 
 export const metadata = {
   title: "Projects and case studies",

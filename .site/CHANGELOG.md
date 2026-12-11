@@ -8,7 +8,7 @@ What changed:
 
 - The site's address for search engines and link previews is now https://knowledge-okhakumhe.vercel.app (one constant, `SITE_URL` in `utils/seo.js`). Before, every canonical and preview link pointed at the old knowledgejo.vercel.app.
 - New `/sitemap.xml` (home, projects, nine case pages, contact) and `/robots.txt`.
-- Every page has its own canonical link, title and description of about 155 characters. Case pages use "<name> case study: <subtitle>".
+- Every page has its own canonical link, title and description of about 155 characters. Case pages use "<name>: <subtitle>", or "<name> case study" where that would run past about 60 characters in search results.
 - Link-preview images are generated from the brand colours: one for the site, and one per case in its tile colour. They replace the out-of-date `public/thumbnail.png`.
 - Structured data for search: Person, WebSite and ProfessionalService with the pilot and packages on the home page; CreativeWork and breadcrumbs on each case page; a list of projects on /projects.
 - Hero lead names who I work with (startups and agencies worldwide) and the first step (a small paid pilot). Case pages end with "See pilot and pricing" instead of a second link to all projects.

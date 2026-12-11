@@ -30,20 +30,22 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const project = projects.find((item) => item.id === id);
   if (!project) return {};
-  const title = `${project.name} case study: ${project.subtitle}`;
+  // Search results show about 60 characters, and the template adds 22.
+  const full = `${project.name}: ${project.subtitle}`;
+  const title = full.length <= 42 ? full : `${project.name} case study`;
   const description = clip(project.summary);
   return {
     title,
     description,
     alternates: { canonical: `/projects/${project.id}` },
     openGraph: {
-      title,
+      title: full,
       description,
       url: `/projects/${project.id}`,
       siteName: SITE_NAME,
       type: "article",
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title: full, description },
   };
 }
 
