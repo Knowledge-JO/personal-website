@@ -6,7 +6,7 @@ import { HiMenuAlt4, HiX } from "react-icons/hi";
 import { bookCallHref } from "@/data/services";
 import { lockScroll } from "@/utils/scrollLock";
 import { Button } from "./ui/Button";
-import { useSmoothScroll } from "./SmoothScroll";
+import { useSmoothScroll } from "./motion";
 import styles from "./Navbar.module.css";
 
 const links = [

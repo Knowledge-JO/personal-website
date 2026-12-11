@@ -1,4 +1,3 @@
-import { Reveal } from "./Reveal";
 import styles from "./SectionHeader.module.css";
 
 /**
@@ -24,12 +23,12 @@ export const SectionHeader = ({
     .join(" ");
 
   return (
-    <Reveal className={cls}>
+    <div className={cls} data-scroll-reveal="block">
       <div className={styles.text}>
         <Heading className={styles.title}>{title}</Heading>
         {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
       </div>
       {action ? <div className={styles.action}>{action}</div> : null}
-    </Reveal>
+    </div>
   );
 };

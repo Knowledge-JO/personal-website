@@ -510,3 +510,12 @@ export const featuredProjects = projects.filter((p) => p.featured);
 export const caseStudies = ["chainpaye", "amani", "optimus-gate"].map((id) =>
   projects.find((p) => p.id === id)
 );
+
+/** The five cards in the home page's pinned stack, in order, each with its tile colour. */
+export const workStack = [
+  { id: "chainpaye", tone: "emerald" },
+  { id: "amani", tone: "brass" },
+  { id: "optimus-gate", tone: "ink" },
+  { id: "residence", tone: "mint" },
+  { id: "amani-mcp", tone: "sand" },
+].map(({ id, tone }) => ({ ...projects.find((p) => p.id === id), tone }));

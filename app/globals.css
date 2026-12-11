@@ -1,71 +1,116 @@
-/*
- * Brand tokens for the Cobalt direction. Every component styles itself in its
- * own CSS Module and reads colours, type and spacing from these variables.
- * See .site/brand.md for the reasoning behind each value.
- */
+/* ─────────────────────────────────────────────────────────────────────────
+   Stone and emerald: tokens, fluid sizing, type styles and motion helpers.
+   Everything is sized in rem on a fluid root (1rem = 16px at 1440px wide).
+   Component styles live next to each component as Name.module.css.
+   See .site/brand.md for the reasoning behind each value.
+   ───────────────────────────────────────────────────────────────────────── */
+
 :root {
-  /* colour */
-  --bg: #ffffff;
-  --bg-soft: #f6f7fb;
-  --panel: #eef1ff;
-  --ink: #0b0d12;
-  --muted: #5b6170;
-  --line: #e7e9f0;
-  --line-strong: #d3d7e3;
-  --field-border: #8a91a3;
-  --accent: #2f4bff;
-  --accent-hover: #1f38e6;
-  --accent-ink: #1e2a8c;
-  --accent-2: #13b8a6;
-  --live: #16a34a;
-  --dark: #0b0d12;
-  --dark-muted: #a9afbf;
-  --dark-line: #2a2e3a;
-  --on-accent: #ffffff;
+  --stone: #f5f2ec;
+  --ink: #16181b;
+  --muted: #5e625f;
+  --line: #e4dfd5;
+  --line-strong: #d2cbbe;
+  --field-border: #9a9385;
+  --emerald: #0e6b52;
+  --emerald-deep: #0b5a45;
+  --night: #0e3b30;
+  --brass: #c59a50;
+  --mint: #7fb8a4;
+  --sand: #d9cfbe;
+  --white: #ffffff;
 
-  /* type */
-  --font-display: var(--font-inter-tight), "Inter", system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-code: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
-  --text-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);
-  --text-h2: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
-  --text-h3: 1.375rem;
-  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --text-body: 1.0625rem;
-  --text-small: 0.9375rem;
-  --text-label: 0.8125rem;
+  /* Current page background; the dark section swaps it (see [data-theme]). */
+  --page: var(--stone);
 
-  /* shape and space */
-  --radius: 18px;
-  --radius-sm: 12px;
-  --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgb(20 24 40 / 0.04), 0 12px 32px rgb(20 24 40 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(20 24 40 / 0.06), 0 24px 48px rgb(20 24 40 / 0.12);
-  --container: 1200px;
-  --gutter: max(16px, 5vw);
-  --section-y: clamp(72px, 9vw, 128px);
-  --nav-h: 72px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+
+  --ease-theme: cubic-bezier(0.65, 0.05, 0, 1);
+  --gutter: 1.5rem;
+  --nav-h: 5.5rem;
+
+  color-scheme: light;
+}
+
+html {
+  font-size: min(calc(100vw / 90), 21.333px);
+  -webkit-text-size-adjust: 100%;
+}
+@media (max-width: 991px) {
+  html {
+    font-size: calc(100vw / 60);
+  }
+}
+@media (max-width: 600px) {
+  html {
+    font-size: calc(100vw / 24.375);
+  }
+}
+
+html[data-theme="dark"] {
+  --page: var(--night);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-* {
   margin: 0;
-  min-width: 0;
+  padding: 0;
 }
 
-html {
-  color-scheme: light;
-  -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-h) + 16px);
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-x: clip;
+  transition: background-color 0.7s var(--ease-theme);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Lenis adds these classes while it drives the scroll. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--emerald);
+  color: var(--stone);
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+html[data-theme="dark"] [data-page-theme="dark"] :where(:focus-visible) {
+  outline-color: var(--mint);
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ── Lenis ─────────────────────────────────────────────────────────────── */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -76,84 +121,14 @@ html.lenis body {
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img,
-svg,
-canvas {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
-}
-
-code,
-pre {
-  font-family: var(--font-code);
-}
-
-::selection {
-  background: var(--panel);
-  color: var(--accent-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Rounds the ring on plain text links. Zero specificity, so a component's
-   own border-radius (buttons, cards, icon links) is never overridden. */
-:where(:focus-visible) {
-  border-radius: 4px;
-}
-
-/* Sections and <main> take focus from in-page links and the skip link so
-   the next Tab starts there; they are not controls, so no ring. */
-[tabindex="-1"]:focus {
-  outline: none;
-}
-
-/* Shared layout helpers, kept to the few every section needs. */
+/* ── Layout helpers ────────────────────────────────────────────────────── */
 .container {
   width: 100%;
-  max-width: calc(var(--container) + var(--gutter) * 2);
+  max-width: 82rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -172,18 +147,131 @@ pre {
 
 .skipLink {
   position: fixed;
-  left: 16px;
-  top: -64px;
-  z-index: 100;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
+  top: 1rem;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
   background: var(--ink);
-  color: #fff;
-  font-weight: 600;
-  transition: top 0.2s var(--ease);
+  color: var(--stone);
+  font-weight: 700;
+  transform: translateY(-200%);
 }
 .skipLink:focus {
-  top: 16px;
+  transform: none;
+}
+
+/* ── Type styles ───────────────────────────────────────────────────────────
+   Headlines: Archivo 700 at width 72, uppercase, tight. The .alt word inside
+   a headline is Playfair light. Each letter's weight can follow the cursor
+   (data-font-weight-hover), so split letters set their own variation
+   settings from --wght.                                                     */
+.hHero,
+.hSection {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "wdth" 72;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.8em;
+}
+.hHero {
+  font-size: 9rem;
+}
+.hSection {
+  font-size: 8rem;
+}
+.alt {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-variation-settings: "wght" 300, "wdth" 87.5, "opsz" 120;
+  letter-spacing: -0.035em;
+}
+.hHero .char,
+.hSection .char {
+  font-variation-settings: "wght" var(--wght, 700), "wdth" 72;
+}
+.hHero .alt .char,
+.hSection .alt .char {
+  font-variation-settings: "wght" var(--wght, 300), "wdth" 87.5, "opsz" 120;
+}
+
+.eyebrowM,
+.eyebrowS {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "wdth" 87.5, "opsz" 40;
+  letter-spacing: -0.03em;
+  line-height: 1.05em;
+}
+.eyebrowM {
+  font-size: 2.5rem;
+}
+.eyebrowS {
+  font-size: 2rem;
+}
+
+.para {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "wght" 400, "wdth" 100, "opsz" 20;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 991px) {
+  .hHero {
+    font-size: 6.4rem;
+  }
+  .hSection {
+    font-size: 6rem;
+  }
+}
+@media (max-width: 600px) {
+  .hHero {
+    font-size: 4rem;
+  }
+  .hSection {
+    font-size: 4.2rem;
+  }
+  .eyebrowM {
+    font-size: 1.75rem;
+  }
+  .eyebrowS {
+    font-size: 1.5rem;
+  }
+}
+
+/* SplitText line masks: room for descenders. */
+.line {
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+/* ── Load and reveal states ────────────────────────────────────────────────
+   html.js is set by an inline script before first paint. Until the page is
+   ready the main content stays hidden behind the load wipe; reveal targets
+   stay hidden until their reveal runs. html[data-reveal-all] (GSAP missing,
+   the 4-second failsafe, reduced motion) shows everything at once.         */
+html.js:not([data-page-ready]) main {
+  visibility: hidden;
+}
+html.js [data-text-reveal],
+html.js [data-scroll-reveal] {
+  visibility: hidden;
+}
+html[data-reveal-all] main,
+html[data-reveal-all] [data-text-reveal],
+html[data-reveal-all] [data-scroll-reveal] {
+  visibility: visible !important;
+}
+
+/* Text in the dark section fades to stone with the page. */
+[data-page-theme] {
+  transition: color 0.7s var(--ease-theme);
+}
+html[data-theme="dark"] [data-page-theme="dark"] {
+  color: var(--stone);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -192,6 +280,43 @@ pre {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+  body,
+  [data-page-theme] {
+    transition: none;
+  }
+}
+
+/* Anchor jumps (native and Lenis) stop below the fixed nav. */
+html {
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+}
+
+/* Hand-drawn underline added by effects.js to [data-draw-line]. */
+[data-draw-line] {
+  position: relative;
+  display: inline-block;
+}
+
+.drawLine {
+  position: absolute;
+  left: -3%;
+  bottom: -0.32em;
+  width: 106%;
+  height: 0.42em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.drawLine path {
+  fill: none;
+  stroke: var(--emerald);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+html[data-theme="dark"] [data-page-theme="dark"] .drawLine path {
+  stroke: var(--mint);
 }

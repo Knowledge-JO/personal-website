@@ -1,26 +1,28 @@
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Archivo, Playfair } from "next/font/google";
 import "./globals.css";
 import { Chrome } from "./chrome";
 
-const interTight = Inter_Tight({
+// Both are variable fonts: Archivo uses its width axis (headlines at 72),
+// Playfair its width and optical size axes (light display words at 120).
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-inter-tight",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const inter = Inter({
+const playfair = Playfair({
   subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["opsz", "wdth"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+/**
+ * Runs before first paint: marks that JavaScript is on (so reveal targets can
+ * start hidden) and, for reduced motion, shows everything straight away.
+ */
+const bootScript = `(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-reveal-all","");d.setAttribute("data-page-ready","")}}catch(e){}setTimeout(function(){d.setAttribute("data-reveal-all","")},4000)})(document.documentElement);`;
 
 const description =
   "Knowledge Okhakumhe — backend-focused full-stack engineer who helps startups and agencies build, integrate and scale software, including AI features. Paid pilots and monthly retainers, worldwide.";
@@ -73,7 +75,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f5f2ec",
   colorScheme: "light",
 };
 
@@ -81,8 +83,12 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${inter.variable} ${jetbrains.variable}`}
+      className={`${archivo.variable} ${playfair.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
       <body>
         <Chrome>{children}</Chrome>
       </body>

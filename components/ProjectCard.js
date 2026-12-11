@@ -6,7 +6,7 @@ import { BiLinkExternal } from "react-icons/bi";
 import { HiArrowNarrowRight } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
 import { Button } from "./ui/Button";
-import { useSmoothScroll } from "./SmoothScroll";
+import { useSmoothScroll } from "./motion";
 import styles from "./ProjectCard.module.css";
 
 /** Pale tints for cards without a screenshot, keyed by service line. */

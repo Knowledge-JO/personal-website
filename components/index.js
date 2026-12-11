@@ -1,11 +1,9 @@
 export { Button } from "./ui/Button";
 export { Contact } from "./Contact";
+export { CursorLabel } from "./CursorLabel";
 export { Footer } from "./Footer";
-export { Hero } from "./Hero";
 export { InputField } from "./Input";
 export { Navbar } from "./Navbar";
 export { ProjectCard, ProjectDossier } from "./ProjectCard";
-export { Reveal, RevealGroup, RevealItem } from "./Reveal";
 export { SectionHeader } from "./SectionHeader";
-export { SmoothScroll } from "./SmoothScroll";
 export { Socials } from "./Socials";
