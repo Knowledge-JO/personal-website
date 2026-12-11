@@ -2,35 +2,51 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 0;
-  list-style: none;
+  gap: 0.5rem;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  font-size: 1.125rem;
-  color: var(--muted);
+  background: transparent;
+  font-size: 1.25rem;
+  color: var(--ink);
   transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    background-color 0.2s var(--ease);
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
+
 .link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--panel);
+  border-color: var(--emerald);
+  background: var(--emerald);
+  color: var(--white);
 }
 
 .lg {
-  width: 52px;
-  height: 52px;
-  font-size: 1.25rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.375rem;
+}
+
+/* On the night green footer. */
+.dark .link {
+  border-color: rgb(127 184 164 / 0.45);
+  color: var(--stone);
+}
+
+.dark .link:hover {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--night);
+}
+
+.dark .link:focus-visible {
+  outline-color: var(--mint);
 }

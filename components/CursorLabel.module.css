@@ -1,0 +1,40 @@
+/* The outer box sits at the pointer (GSAP moves it with x/y); the pill
+   inside is nudged below and right of the pointer so it never hides what
+   is being pointed at. Above page content, below the nav (z 49-50). */
+.label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.text {
+  display: block;
+  transform: translate(1rem, 1.1rem);
+  padding: 0.55rem 1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--emerald);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variation-settings: "wght" 600, "wdth" 90;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 0.5rem 1.25rem -0.5rem rgb(14 59 48 / 0.45);
+}
+
+/* Only for a mouse or trackpad on a wide screen, and never with reduced motion. */
+@media not all and (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .label {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    display: none;
+  }
+}

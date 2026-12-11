@@ -1,34 +1,32 @@
 .page {
-  /* The nav is sticky and already takes its own space in the flow. */
-  padding-top: clamp(40px, 6vw, 72px);
-  padding-bottom: var(--section-y);
+  /* Clears the nav whether it overlays the page or sits in the flow. */
+  padding-top: calc(var(--nav-h) + 4rem);
+  padding-bottom: 8rem;
 }
 
 .header {
-  max-width: 44rem;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 26rem);
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .title {
-  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
   color: var(--ink);
 }
 
 .intro {
-  margin-top: 16px;
-  font-size: var(--text-lead);
-  line-height: 1.6;
   color: var(--muted);
 }
 
-/* Cards carry 10px of inner padding for their hover shadow; pull the grid
-   out by the same amount so thumbnails line up with the heading. */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 16px;
-  margin: 40px -10px 0;
-  padding: 0;
-  list-style: none;
+  gap: 1.25rem;
+  margin-top: 3rem;
 }
 
 .item {
@@ -40,30 +38,60 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px 32px;
-  margin-top: clamp(48px, 6vw, 80px);
-  padding: clamp(22px, 3vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-soft);
+  gap: 1.25rem 3rem;
+  margin-top: 5rem;
+  padding: 2rem 2.25rem;
+  border: 1px solid var(--line-strong);
+  background: var(--sand);
 }
 
 .note p {
   flex: 1 1 28rem;
   max-width: 40rem;
-  font-size: var(--text-body);
-  line-height: 1.6;
-  color: var(--muted);
+  color: var(--ink);
 }
 
-@media (max-width: 999px) {
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "opsz" 40;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cta:hover {
+  color: var(--emerald-deep);
+}
+
+@media (max-width: 991px) {
+  .page {
+    padding-top: calc(var(--nav-h) + 3rem);
+    padding-bottom: 6rem;
+  }
+
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 619px) {
+@media (max-width: 600px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .note p {
+    flex-basis: 100%;
   }
 }

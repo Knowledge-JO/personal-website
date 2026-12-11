@@ -103,10 +103,11 @@ export function MotionProvider({ children }) {
   // Page effects, rebuilt on every route.
   useEffect(() => {
     const root = document.documentElement;
+    const wipe = wipeRef.current;
     if (prefersReducedMotion()) {
       root.setAttribute("data-page-ready", "");
       root.setAttribute("data-reveal-all", "");
-      if (wipeRef.current) wipeRef.current.hidden = true;
+      if (wipe) wipe.hidden = true;
       return undefined;
     }
 
@@ -114,17 +115,21 @@ export function MotionProvider({ children }) {
     let ctx;
     let stopWeight = () => {};
     let stopTheme = () => {};
+    let stopLines = () => {};
+    let wipeStarted = false;
 
     const run = async () => {
       const isFirst = firstLoad.current;
-      firstLoad.current = false;
       if (isFirst) await fontsOrTimeout();
+      // Checked after the wait, so a run cancelled mid-wait (Strict Mode's
+      // double effect in dev) leaves the wipe to the run that replaces it.
       if (cancelled) return;
+      firstLoad.current = false;
 
       root.setAttribute("data-page-ready", "");
       ctx = gsap.context(() => {
-        if (isFirst && pathRef.current && wipeRef.current) {
-          const wipe = wipeRef.current;
+        if (isFirst && pathRef.current && wipe) {
+          wipeStarted = true;
           gsap.fromTo(
             pathRef.current,
             { drawSVG: "0% 100%", attr: { "stroke-width": 300 } },
@@ -141,7 +146,7 @@ export function MotionProvider({ children }) {
         }
         initLoadReveals(isFirst ? 0.35 : 0);
         initScrollReveals();
-        initDrawLines();
+        stopLines = initDrawLines();
         stopTheme = initThemeSwitch();
         stopWeight = initWeightHover();
       });
@@ -162,6 +167,10 @@ export function MotionProvider({ children }) {
       stopWeight();
       stopTheme();
       ctx?.revert();
+      stopLines();
+      // Leaving before the wipe finished: revert() would put the full
+      // scribble back over the page, so take it away instead.
+      if (wipeStarted && wipe) wipe.hidden = true;
     };
   }, [pathname]);
 

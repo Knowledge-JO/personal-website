@@ -3,28 +3,36 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 1rem 2rem;
 }
 
 .text {
   max-width: 46rem;
 }
 
+/* A smaller sibling of the hSection headline: Archivo 700 at width 72. */
 .title {
-  font-size: var(--text-h2);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "wdth" 72;
+  font-size: 4rem;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: var(--ink);
 }
 
 .subtitle {
-  margin-top: 14px;
-  font-size: var(--text-lead);
-  line-height: 1.55;
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: max(15px, 1.25rem);
+  line-height: 1.45;
   color: var(--muted);
 }
 
 .action {
   flex-shrink: 0;
-  padding-bottom: 6px;
+  padding-bottom: 0.375rem;
 }
 
 .center {

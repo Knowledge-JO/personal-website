@@ -1,0 +1,386 @@
+/* ── Selected work ────────────────────────────────────────────────────────
+   Default (phones, tablets, reduced motion): intro, then the five tiles in a
+   column. WorkStack.js sets [data-stacked] on desktop with motion, which
+   pins the section and piles the tiles on top of each other.            */
+
+.root {
+  position: relative;
+  padding-block: 9rem 8rem;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ── Intro column ─────────────────────────────────────────────────────── */
+
+.intro {
+  position: sticky;
+  top: calc(var(--nav-h) + 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  color: var(--ink);
+}
+
+.lede {
+  max-width: 21rem;
+  margin-top: 2rem;
+  color: var(--ink);
+}
+
+.hint {
+  display: none;
+  margin-top: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-variation-settings: "wght" 400, "opsz" 20;
+  color: var(--muted);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-variation-settings: "wght" 500, "opsz" 40;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.all:hover {
+  color: var(--emerald-deep);
+}
+
+/* ── Stage and stack ──────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+}
+
+.stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.item {
+  position: relative;
+}
+
+/* ── Tiles ────────────────────────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  min-height: 27rem;
+  height: 100%;
+  padding: 2.25rem 2.5rem;
+  overflow: hidden;
+  background-color: var(--tile);
+  /* Faint dot grid, drawn in the tile's own text colour. */
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, currentColor 24%, transparent) 1.2px,
+    transparent 1.6px
+  );
+  background-size: 1.75rem 1.75rem;
+  background-position: 0.875rem 0.875rem;
+  color: var(--tile-ink);
+  outline-offset: 4px;
+}
+
+/* Inner frame line. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  pointer-events: none;
+}
+
+.toneEmerald {
+  --tile: var(--emerald);
+  --tile-ink: var(--white);
+}
+.toneBrass {
+  --tile: var(--brass);
+  --tile-ink: var(--ink);
+}
+.toneInk {
+  --tile: var(--ink);
+  --tile-ink: var(--white);
+}
+.toneMint {
+  --tile: var(--mint);
+  --tile-ink: var(--ink);
+}
+.toneSand {
+  --tile: var(--sand);
+  --tile-ink: var(--ink);
+}
+
+/* Ring motif: two concentric circles drifting off the right edge. */
+.rings {
+  position: absolute;
+  top: 50%;
+  right: -12%;
+  width: 62%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: transform 0.8s var(--ease-theme);
+}
+.rings::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 50%;
+}
+.card:hover .rings {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.caseNo {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-variation-settings: "wght" 500, "opsz" 20;
+  line-height: 1.2;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.tag {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variation-settings: "wght" 600, "wdth" 90;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.bottom {
+  position: relative;
+  max-width: 34rem;
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-size: 4.75rem;
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "wdth" 72;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-variation-settings: "wght" 400, "opsz" 20;
+  line-height: 1.3;
+}
+
+.summary {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-variation-settings: "wght" 400, "opsz" 14;
+  line-height: 1.5;
+}
+
+/* ── Badge (desktop stack only) ───────────────────────────────────────── */
+
+.badge {
+  display: none;
+  position: absolute;
+  right: -2.5rem;
+  bottom: -5.5rem;
+  z-index: 10;
+  width: 9rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: var(--white);
+  pointer-events: none;
+}
+.badge svg {
+  width: 100%;
+  height: 100%;
+}
+.badgeText {
+  fill: currentColor;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "wdth" 80;
+}
+.badgeCore {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+}
+.badgeArrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Desktop stack (set by WorkStack.js) ──────────────────────────────── */
+
+.root[data-stacked] {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--nav-h) + 2rem) 3rem;
+}
+
+.root[data-stacked] .inner {
+  align-items: center;
+}
+
+.root[data-stacked] .intro {
+  position: static;
+}
+
+.root[data-stacked] .hint,
+.root[data-stacked] .badge {
+  display: block;
+}
+
+/* The pile: perspective gives the cards behind real depth. Its top margin
+   leaves room for the four 40px peeks above the front card. */
+.root[data-stacked] .stack {
+  display: block;
+  position: relative;
+  width: min(46rem, 100%);
+  height: min(28rem, calc(100svh - var(--nav-h) - 16rem));
+  min-height: 22rem;
+  margin: 160px 0 0 auto;
+  perspective: 1500px;
+  perspective-origin: 50% 0%;
+}
+
+.root[data-stacked] .item {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.root[data-stacked] .card {
+  min-height: 0;
+  box-shadow: 0 1.75rem 3rem -1.75rem rgb(22 24 27 / 0.45);
+}
+
+.root[data-stacked] .summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* ── Tablets and phones ───────────────────────────────────────────────── */
+
+@media (max-width: 991px) {
+  .root {
+    padding-block: 6rem 5rem;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .intro {
+    position: static;
+  }
+
+  .lede {
+    max-width: 30rem;
+  }
+
+  .card {
+    min-height: 24rem;
+  }
+
+  .name {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    min-height: 0;
+    gap: 2rem;
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+
+  .card::before {
+    inset: 0.5rem;
+  }
+
+  .rings {
+    right: -30%;
+    width: 90%;
+  }
+
+  .tags {
+    justify-content: flex-start;
+  }
+
+  .name {
+    font-size: 2.75rem;
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
+  }
+
+  .all {
+    font-size: 1.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rings {
+    transition: none;
+  }
+}

@@ -1,6 +1,17 @@
 # Changelog
 
-## 2026-12-11: Light Cobalt rebrand (branch `light-rebrand`)
+## 2026-12-11: Stone and emerald redesign (branch `light-rebrand`)
+
+- Approved by the owner on 2026-12-11 ("Rebuild it"), preview only. Replaces the Cobalt build on the same branch, which the owner turned down.
+
+What changed:
+
+- Stone page, ink text, emerald accent, night green dark section; Archivo uppercase headlines with light Playfair words, Playfair body.
+- GSAP motion layer in `components/motion/`: load wipe, letter reveals, drawn underlines, weight that follows the cursor, theme switch, Lenis on the GSAP ticker.
+- Home page: hero with a cursor project card, tool marquee, pinned stack of five case tiles, "Start small, then stay" dark section with rising cards, packages, contact.
+- Packages added: gsap. Removed: three, @react-three/fiber, framer-motion.
+
+## 2026-12-11: Light Cobalt rebrand (turned down, replaced) (branch `light-rebrand`)
 
 - Approved by the owner on 2026-12-11 (direction and new packages).
 

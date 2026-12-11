@@ -1,6 +1,6 @@
 # Brand
 
-The site uses the Cobalt direction, approved by the owner on 2026-12-11. The editable design plan lives in a Claude Doc, "Portfolio rebrand design plan"; this file is the copy that ships with the code.
+The site uses the Stone and emerald direction, approved by the owner on 2026-12-11 (it replaced Cobalt, which the owner turned down). The editable design plan lives in a Claude Doc, "Portfolio rebrand design plan"; this file is the copy that ships with the code.
 
 ## Voice
 
@@ -19,35 +19,33 @@ All colours are CSS variables in `app/globals.css`. Components never hard-code n
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | #FFFFFF | Page background |
-| `--bg-soft` | #F6F7FB | Pricing band |
-| `--panel` | #EEF1FF | Soft cobalt chips and tiles |
-| `--ink` | #0B0D12 | Text, dark package card |
-| `--muted` | #5B6170 | Secondary text |
-| `--line` / `--line-strong` | #E7E9F0 / #D3D7E3 | Hairlines, card borders |
-| `--field-border` | #8A91A3 | Form fields (3:1 against white) |
-| `--accent` | #2F4BFF | Buttons, links, the recommended package, the call-to-action band |
-| `--accent-2` | #13B8A6 | Occasional teal points in the 3D hero only |
-| `--live` | #16A34A | "Taking on new clients" dot |
-
-One accent leads. Cobalt marks what matters: buttons, links and the package to start with.
+| `--stone` | #F5F2EC | Page background |
+| `--ink` | #16181B | Text, the Optimus Gate tile |
+| `--muted` | #5E625F | Secondary text |
+| `--line` | #E4DFD5 | Hairlines, card borders |
+| `--emerald` | #0E6B52 | Buttons, links, underlines, the package to start with |
+| `--emerald-deep` | #0B5A45 | Button hover |
+| `--night` | #0E3B30 | The dark "How I work" section, footer |
+| `--brass` | #C59A50 | Small accents, the Amani tile |
+| `--mint` | #7FB8A4 | Text and focus on night green, the Residence tile |
+| `--sand` | #D9CFBE | The Amani MCP tile |
 
 ## Type
 
-- Headings: Inter Tight 600 to 700, tracking -0.02em, line height 1.08.
-- Body: Inter, 17px, line height 1.6; lead text up to 19px.
-- Labels at least 13px, sentence case. No tracked capitals, no monospace labels.
-- JetBrains Mono only for code.
-
-## Layout
-
-- One long home page; content up to 1200px wide, gutters of at least 16px.
-- Three-column grids collapse to one column below 900px.
-- Cards: white, 18px radius, hairline border, soft shadow.
+- Archivo (variable): headlines in uppercase, weight 700, width 72, line height 0.8em. Hero 9rem, sections 8rem.
+- Playfair (variable): light serif words inside headlines (`.alt`, weight 300), body and lead text (`.para`), eyebrows in sentence case.
+- The root font size is fluid (100vw/90, capped at 21.333px; 100vw/60 up to 991px; 100vw/24.375 up to 600px), so everything is sized in rem.
 
 ## Motion
 
-- Motion must never delay or hide content. The headline paints at once; the 3D scene loads after it.
-- Lenis smooth scrolling and the 3D scene switch off under `prefers-reduced-motion`; the scene then shows one still frame.
-- The 3D scene pauses when the hero is off screen and uses fewer points on small screens.
-- Reveals: fade and rise about 18px, once.
+GSAP with ScrollTrigger, SplitText, DrawSVG, Inertia and Draggable, and Lenis smooth scrolling on the GSAP ticker. The shared layer is `components/motion/`; page-wide effects are switched on with data attributes (see `components/motion/effects.js`):
+
+- Load: emerald scribble wipes away once fonts are in; hero text rises in by letter.
+- `data-scroll-reveal`, `data-draw-line`, `data-font-weight-hover` (letters near the cursor change weight), `data-page-theme="dark"` (page turns night green), `data-cursor-marquee-text` (cursor label).
+- Section motion: hero cursor card, tool marquee that flips with scroll direction, pinned 3D work stack with a rotating badge, rising cards you can flick in the dark section.
+
+## Phones and access
+
+- No pinning, cursor effects or dragging below 992px or without a mouse; sections stack.
+- Under `prefers-reduced-motion` nothing moves and everything shows at once. If GSAP fails, a 4-second failsafe shows all content.
+- Visible focus everywhere (emerald on stone, mint on night green). Split text keeps a hidden copy for screen readers.

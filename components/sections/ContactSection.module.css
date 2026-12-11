@@ -1,0 +1,110 @@
+.section {
+  padding-bottom: 9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 4rem 8rem;
+  align-items: start;
+}
+
+/* On the home page a hairline inside the gutters separates contact from pricing. */
+.ruled .grid::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.info {
+  min-width: 0;
+}
+
+/* "Let's" over "talk", each on its own line. */
+.part {
+  display: block;
+}
+
+.hours {
+  max-width: 28rem;
+  margin-top: 2rem;
+}
+
+.zone {
+  margin-top: 0.5rem;
+  font-size: max(14px, 0.9375rem);
+  color: var(--muted);
+}
+
+.links {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 3rem;
+  list-style: none;
+}
+
+.bigLink,
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "wght" 400, "wdth" 100, "opsz" 40;
+  letter-spacing: -0.02em;
+}
+
+.bigLink {
+  font-size: 2rem;
+}
+
+.mail {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.1875rem;
+  background: var(--emerald);
+  color: var(--white);
+  font-size: 1.25rem;
+}
+
+.linkLabel {
+  display: block;
+  font-size: max(14px, 0.9375rem);
+  color: var(--muted);
+}
+
+.formCol {
+  min-width: 0;
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 991px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-bottom: 6rem;
+  }
+
+  .bigLink {
+    font-size: 1.625rem;
+  }
+
+  .mail {
+    font-size: 1.25rem;
+  }
+}

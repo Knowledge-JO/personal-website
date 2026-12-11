@@ -18,7 +18,16 @@ const SPLIT_BASE = { mask: "lines", linesClass: "line", charsClass: "char" };
 
 function split(el, mode) {
   const type = mode === "chars" ? "lines,words,chars" : "lines";
+  const text = (el.textContent || "").replace(/\s+/g, " ").trim();
   const instance = SplitText.create(el, { ...SPLIT_BASE, type });
+  // SplitText hides the pieces and puts an aria-label on the element, but
+  // screen readers ignore aria-label on a span or p. A visually hidden copy
+  // carries the words instead; revert() restores the original markup.
+  el.removeAttribute("aria-label");
+  const copy = document.createElement("span");
+  copy.className = "srOnly";
+  copy.textContent = text;
+  el.appendChild(copy);
   el.__chars = instance.chars;
   return instance;
 }
@@ -75,10 +84,16 @@ export function initScrollReveals() {
   });
 }
 
-/** Hand-drawn underlines. Each gets one of six original strokes at random. */
+/**
+ * Hand-drawn underlines. Each gets one of six original strokes at random.
+ * Returns a cleanup that removes the strokes and their listeners, so links
+ * that stay mounted across routes (nav, footer) start fresh on the next page
+ * instead of keeping a stroke that context.revert() left fully drawn.
+ */
 export function initDrawLines() {
+  const undo = [];
   gsap.utils.toArray("[data-draw-line]").forEach((el, i) => {
-    if (el.querySelector(":scope > .drawLine")) return;
+    el.querySelector(":scope > .drawLine")?.remove();
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 310 40");
@@ -90,6 +105,7 @@ export function initDrawLines() {
     path.setAttribute("d", UNDERLINES[(i * 7 + 3) % UNDERLINES.length]);
     svg.appendChild(path);
     el.appendChild(svg);
+    undo.push(() => svg.remove());
 
     gsap.set(path, { drawSVG: "0%" });
 
@@ -113,7 +129,15 @@ export function initDrawLines() {
     trigger.addEventListener("pointerleave", erase);
     trigger.addEventListener("focus", draw);
     trigger.addEventListener("blur", erase);
+    undo.push(() => {
+      trigger.removeEventListener("pointerenter", draw);
+      trigger.removeEventListener("pointerleave", erase);
+      trigger.removeEventListener("focus", draw);
+      trigger.removeEventListener("blur", erase);
+      gsap.killTweensOf(path);
+    });
   });
+  return () => undo.forEach((fn) => fn());
 }
 
 /**

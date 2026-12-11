@@ -1,4 +1,5 @@
-import { Button, ProjectCard } from "@/components";
+import Link from "next/link";
+import { ProjectCard } from "@/components";
 import { projects } from "@/data/projects";
 import styles from "./page.module.css";
 
@@ -13,8 +14,21 @@ export default function Projects() {
     <div className={styles.page}>
       <div className="container">
         <header className={styles.header}>
-          <h1 className={styles.title}>All projects</h1>
-          <p className={styles.intro}>
+          <h1 className={`hSection ${styles.title}`}>
+            <span data-scroll-reveal="chars" data-font-weight-hover data-rest="700" data-near="200">
+              All
+            </span>{" "}
+            <span
+              className="alt"
+              data-scroll-reveal="chars"
+              data-font-weight-hover
+              data-rest="300"
+              data-near="800"
+            >
+              projects
+            </span>
+          </h1>
+          <p className={`para ${styles.intro}`} data-scroll-reveal="lines">
             Nine systems, AI infrastructure first. Team work is labelled.
             Metrics are counted from source (endpoints, tools, tables), not
             lines of code.
@@ -30,14 +44,14 @@ export default function Projects() {
         </ul>
 
         <aside className={styles.note}>
-          <p>
+          <p className="para">
             Several of these systems are private client or commercial
             repositories, so source access is available on request during a
             technical conversation.
           </p>
-          <Button href="/#contact" variant="secondary">
-            Request a walkthrough
-          </Button>
+          <Link href="/#contact" className={styles.cta}>
+            <span data-draw-line="hover">Request a walkthrough</span>
+          </Link>
         </aside>
       </div>
     </div>

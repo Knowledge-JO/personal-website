@@ -1,5 +1,10 @@
+/* The nav is fixed, so the page starts below it. */
 .page {
-  /* The nav is sticky and already takes its own space in the flow. */
-  padding-top: clamp(40px, 6vw, 72px);
-  padding-bottom: var(--section-y);
+  padding-top: calc(var(--nav-h) + 5rem);
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-top: calc(var(--nav-h) + 2.5rem);
+  }
 }

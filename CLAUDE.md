@@ -6,15 +6,15 @@ Client-facing site for a backend-focused full-stack engineer who works with star
 
 - Next.js 16 (App Router), React 19, JavaScript (no TypeScript)
 - CSS Modules: one `Name.module.css` next to each component; brand tokens as CSS variables in `app/globals.css`. No Tailwind.
-- framer-motion for reveals, Lenis for smooth scrolling (`components/SmoothScroll.js`), three + @react-three/fiber for the hero scene (`components/HeroScene.js`)
-- Fonts through `next/font`: Inter Tight (headings), Inter (body), JetBrains Mono (code only)
+- GSAP (ScrollTrigger, SplitText, DrawSVG, Inertia, Draggable) and Lenis, set up once in `components/motion/` (`MotionProvider`, `effects.js`); page-wide effects are data attributes, section motion lives in `components/sections/*`
+- Fonts through `next/font`: Archivo (uppercase headlines) and Playfair (serif words, body). Brand rules in `.site/brand.md`
 - Node 24 (see `.nvmrc`)
 
 ## Where things live
 
 - `data/services.js`: services, engagement steps, pilot, packages, pricing notes, agency section, time zone, `showPrices`, `bookingUrl`
 - `data/profile.js`: name, roles, tagline, bio, stats, principles, stack
-- `data/projects.js`: case studies; `caseStudies` picks the three shown on the home page; `outcome` shows a result line when filled
+- `data/projects.js`: case studies; `workStack` picks the five tiles in the home page stack (with their colour); `outcome` shows a result line when filled
 - `app/page.js` is the single home page (hero, services, work, pricing, agencies, call to action, contact); `app/projects/page.js` lists every project; `app/contact/page.js` keeps old /contact links working; shared button in `components/ui/Button.js`
 - `.site/`: the running record (changelog, decisions, facts, offer, brand, backlog)
 - `.claude/agents/`: one agent per job; see `.claude/agents/README.md`

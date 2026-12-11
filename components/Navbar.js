@@ -2,26 +2,22 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { HiMenuAlt4, HiX } from "react-icons/hi";
 import { bookCallHref } from "@/data/services";
 import { lockScroll } from "@/utils/scrollLock";
-import { Button } from "./ui/Button";
 import { useSmoothScroll } from "./motion";
 import styles from "./Navbar.module.css";
 
 const links = [
-  { label: "Services", href: "/#services" },
   { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Contact", href: "/#contact" },
 ];
 
-const DESKTOP = "(min-width: 900px)";
+const DESKTOP = "(min-width: 992px)";
 
 export const Navbar = () => {
   const pathname = usePathname();
   const lenisRef = useSmoothScroll();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
@@ -33,25 +29,6 @@ export const Navbar = () => {
     setLastPath(pathname);
     setOpen(false);
   }
-
-  // One scroll read per frame at most.
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      setScrolled(window.scrollY > 8);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
 
   const close = useCallback(
     (returnFocus = false) => {
@@ -65,7 +42,7 @@ export const Navbar = () => {
   );
 
   // While open: lock the page, stop Lenis, make the covered page inert so Tab
-  // stays in the bar and the panel, focus the first link, close on Escape and
+  // stays in the bar and the menu, focus the first link, close on Escape and
   // when the window grows to the desktop layout.
   useEffect(() => {
     if (!open) return;
@@ -101,6 +78,21 @@ export const Navbar = () => {
     };
   }, [open, close, lenisRef]);
 
+  // A menu link closes the menu. Without Lenis (reduced motion) nothing else
+  // moves focus, so on a same-page link it goes to the section, not the body.
+  const onPanelLink = (event) => {
+    close();
+    if (lenisRef.current) return;
+    const url = new URL(event.currentTarget.href);
+    if (url.pathname !== window.location.pathname || !url.hash) return;
+    requestAnimationFrame(() => {
+      const section = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!section) return;
+      if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+      section.focus({ preventScroll: true });
+    });
+  };
+
   // Clicking the name while already on the home page glides back to the top.
   const onBrandClick = (event) => {
     if (open) close();
@@ -114,18 +106,18 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className={`${styles.bar} ${scrolled || open ? styles.scrolled : ""}`}>
-        <div className={`container ${styles.inner}`}>
+      <header className={`${styles.bar} ${open ? styles.barOpen : ""}`}>
+        <div className={styles.inner}>
           <Link href="/" className={styles.brand} onClick={onBrandClick}>
-            Knowledge Okhakumhe
+            Knowledge
           </Link>
 
           <nav aria-label="Main" className={styles.desktopNav}>
-            <ul className={styles.list}>
+            <ul className={styles.pill}>
               {links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={styles.link}>
-                    {link.label}
+                    <span data-draw-line="hover">{link.label}</span>
                   </Link>
                 </li>
               ))}
@@ -133,19 +125,20 @@ export const Navbar = () => {
           </nav>
 
           <div className={styles.actions}>
-            <Button href={bookCallHref} size="small" className={styles.cta}>
+            <Link href={bookCallHref} className={styles.cta} onClick={() => open && close()}>
+              <span className={styles.ctaDot} aria-hidden="true" />
               Book a call
-            </Button>
+            </Link>
 
             <button
               ref={toggleRef}
               type="button"
               className={styles.toggle}
               aria-expanded={open}
-              aria-controls="mobile-menu"
+              aria-controls="site-menu"
               onClick={() => (open ? close() : setOpen(true))}
             >
-              {open ? <HiX aria-hidden="true" /> : <HiMenuAlt4 aria-hidden="true" />}
+              <span className={styles.toggleLines} aria-hidden="true" />
               <span className="srOnly">Menu</span>
             </button>
           </div>
@@ -153,24 +146,24 @@ export const Navbar = () => {
       </header>
 
       <div
-        id="mobile-menu"
+        id="site-menu"
         ref={panelRef}
         className={`${styles.panel} ${open ? styles.panelOpen : ""}`}
         data-lenis-prevent
       >
-        <nav aria-label="Menu" className="container">
+        <nav aria-label="Menu" className={styles.panelNav}>
           <ul className={styles.panelList}>
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className={styles.panelLink} onClick={() => close()}>
+                <Link href={link.href} className={styles.panelLink} onClick={onPanelLink}>
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Button href={bookCallHref} block onClick={() => close()} className={styles.panelCta}>
-            Book a call
-          </Button>
+          <Link href={bookCallHref} className={styles.panelCta} onClick={onPanelLink}>
+            Book a 15-minute call
+          </Link>
         </nav>
       </div>
     </>

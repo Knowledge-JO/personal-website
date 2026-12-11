@@ -89,6 +89,15 @@ select {
   font: inherit;
   color: inherit;
 }
+/* No double-tap zoom delay on taps. */
+a,
+button,
+input,
+textarea,
+select,
+label {
+  touch-action: manipulation;
+}
 ul,
 ol {
   list-style: none;

@@ -14,9 +14,10 @@ const items = [
 /**
  * Row of icon links to GitHub, LinkedIn, X and email.
  * size: "md" (44px) | "lg" (52px)
+ * tone: "light" (on stone) | "dark" (on night green)
  */
-export const Socials = ({ className = "", size = "md" }) => (
-  <ul className={[styles.list, className].filter(Boolean).join(" ")}>
+export const Socials = ({ className = "", size = "md", tone = "light" }) => (
+  <ul className={[styles.list, tone === "dark" ? styles.dark : "", className].filter(Boolean).join(" ")}>
     {items.map(({ label, href, Icon }) => {
       const external = !href.startsWith("mailto:");
       return (

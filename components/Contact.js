@@ -1,21 +1,21 @@
 "use client";
 import { useId, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { HiArrowNarrowRight } from "react-icons/hi";
 import { profile } from "@/data/profile";
-import { availability, bookingUrl } from "@/data/services";
 import { Button } from "./ui/Button";
 import { InputField } from "./Input";
-import { Socials } from "./Socials";
 import styles from "./Contact.module.css";
 
 /**
- * The contact block: details on the left, a message form on the right.
- * It renders no outer section or page padding; the page places it.
+ * The message form. ContactSection places it beside the heading and the
+ * call times. `titleAs` sets the form's (visually hidden) heading level so
+ * it sits one below the page's heading: "h3" under the home page's h2,
+ * "h2" under the /contact page's h1.
  */
-export const Contact = () => {
+export const Contact = ({ titleAs = "h3" }) => {
   const [sending, setSending] = useState(false);
   const formTitleId = useId();
+  const FormTitle = titleAs;
 
   /**
    * There is no backend behind this site, so rather than swallow the message
@@ -47,103 +47,38 @@ export const Contact = () => {
   };
 
   return (
-    <div className={styles.grid}>
-      <div className={styles.info}>
-        <h2 className={styles.title}>Start a project</h2>
-        <p className={styles.intro}>
-          Tell me what you&apos;re building and what&apos;s slowing it down.
-          I&apos;ll reply by email, and if it sounds like a fit we&apos;ll book
-          a 15-minute call. You don&apos;t need a full spec, just what you have
-          in mind.
-        </p>
-
-        <dl className={styles.details}>
-          <div className={styles.detail}>
-            <dt className={styles.detailLabel}>Email</dt>
-            <dd>
-              <a className={styles.email} href={`mailto:${profile.email}`}>
-                {profile.email}
-              </a>
-            </dd>
-          </div>
-
-          <div className={styles.detail}>
-            <dt className={styles.detailLabel}>Time zone</dt>
-            <dd className={styles.detailValue}>{availability.timezone}</dd>
-            <dd className={styles.detailNote}>{availability.overlap}</dd>
-          </div>
-
-          <div className={styles.detail}>
-            <dt className={styles.detailLabel}>Availability</dt>
-            <dd className={styles.detailValue}>
-              <span className={styles.liveDot} aria-hidden="true" />
-              Taking on new clients
-            </dd>
-            {bookingUrl ? (
-              <dd className={styles.booking}>
-                <Button
-                  href={bookingUrl}
-                  variant="secondary"
-                  size="small"
-                  icon={<HiArrowNarrowRight />}
-                >
-                  Book a 15-minute call
-                </Button>
-              </dd>
-            ) : null}
-          </div>
-        </dl>
-
-        <div className={styles.socials}>
-          <p className={styles.socialsLabel}>Find me online</p>
-          <Socials />
-        </div>
-      </div>
-
-      <form
-        className={styles.form}
-        onSubmit={handleSubmit}
-        aria-labelledby={formTitleId}
-      >
-        <h3 id={formTitleId} className={styles.formTitle}>
+    <>
+      <form className={styles.form} onSubmit={handleSubmit} aria-labelledby={formTitleId}>
+        <FormTitle id={formTitleId} className="srOnly">
           Send me a message
-        </h3>
-        <p className={styles.formNote}>
-          The form opens your email app with the message filled in.
-        </p>
+        </FormTitle>
 
         <div className={styles.fields}>
-          <InputField
-            name="name"
-            label="Your name"
-            placeholder="e.g. Jane Smith"
-            autoComplete="name"
-          />
+          <InputField name="name" label="Name" placeholder="Jane Smith" autoComplete="name" />
           <InputField
             type="email"
             name="email"
-            label="Your email"
+            label="Email"
             placeholder="you@example.com"
             autoComplete="email"
+            spellCheck={false}
           />
           <InputField
             textarea
             name="message"
-            label="Your message"
-            placeholder="How can I help?"
-            rows={6}
+            label="What are you building?"
+            placeholder="What it is, and what's slowing it down"
+            rows={5}
           />
+        </div>
 
-          <Button
-            type="submit"
-            block
-            disabled={sending}
-            aria-busy={sending}
-            className={styles.submit}
-            icon={sending ? null : <HiArrowNarrowRight />}
-          >
+        <div className={styles.actions}>
+          <Button type="submit" disabled={sending} aria-busy={sending} className={styles.submit}>
             {sending ? "Opening email…" : "Send message"}
           </Button>
+          <p className={styles.formNote}>
+            The form opens your email app with the message filled in.
+          </p>
         </div>
       </form>
 
@@ -151,18 +86,18 @@ export const Contact = () => {
         position="bottom-center"
         toastOptions={{
           style: {
-            background: "var(--bg)",
+            background: "var(--white)",
             color: "var(--ink)",
-            border: "1px solid var(--line)",
-            borderRadius: "var(--radius-sm)",
-            boxShadow: "var(--shadow-card)",
-            fontFamily: "var(--font-body)",
-            fontSize: "var(--text-small)",
+            border: "1px solid var(--line-strong)",
+            borderRadius: "0.25rem",
+            boxShadow: "0 1rem 2rem -1rem rgb(22 24 27 / 0.35)",
+            fontFamily: "var(--font-sans)",
+            fontSize: "15px",
             padding: "12px 16px",
           },
-          success: { iconTheme: { primary: "var(--live)", secondary: "#fff" } },
+          success: { iconTheme: { primary: "var(--emerald)", secondary: "#fff" } },
         }}
       />
-    </div>
+    </>
   );
 };

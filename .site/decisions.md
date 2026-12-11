@@ -50,3 +50,9 @@ Dated log. Newest decisions are added at the top of the list.
 - Decision: build Cobalt. White background, ink text, one cobalt accent, Inter Tight and Inter. Replace Tailwind with CSS Modules and tokens in `app/globals.css`. Add Lenis and a React Three Fiber hero (a sphere of linked points). Fold the home page into one page with a contact section; keep /projects and /contact routes so shared links still work.
 - This replaces the 2026-12-11 decision to keep the dark neon design.
 - Approved by the owner on 2026-12-11.
+
+## 2026-12-11: Stone and emerald instead of Cobalt
+
+- Context: the owner turned down the Cobalt build ("This is bad") and shared a motion-heavy landing page prompt to adapt, asking for stone and emerald in place of cobalt.
+- Decision: keep the prompt's structure, type pairing and motion, filled with the portfolio's own content and original visuals (no copied names, copy or images). Use GSAP for the motion and drop Three.js and framer-motion. Cases show as designed colour tiles until real screenshots exist.
+- Status: approved for a preview build on `light-rebrand` on 2026-12-11. Going live waits for the owner.

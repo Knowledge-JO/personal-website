@@ -23,7 +23,7 @@ All of them. You have no Edit or Write tool. Use Bash only for read-only command
 5. Claims. List every factual claim on the site (client names, numbers, results, timelines, response times, testimonials, metrics in case studies). Mark each as found in .site/facts.md or not found.
 6. Wording. Grep app/, components/, data/ and app/layout.js, case-insensitive, for: open to roles, open to work, available for hire, hiring, job, full-time, position, recruiter, "we ", "our team". Report each hit with file and line, and say whether it is a real problem.
 7. Mobile. Read the changed components for fixed widths, large min-widths, long unbroken strings and horizontal overflow at 375px. Check tap targets.
-8. Reduced motion and access. Check that framer-motion animations respect prefers-reduced-motion, that no content is hidden behind a boot screen or delayed reveal, that buttons and links are focusable with a visible focus style, and that images have alt text.
+8. Reduced motion and access. Check that GSAP motion is skipped under prefers-reduced-motion, that no content stays hidden if a reveal never runs (the data-reveal-all failsafe), that buttons and links are focusable with a visible focus style, and that images have alt text.
 9. Fill in the checklist from .github/pull_request_template.md. If that file is missing, say so and use the sections above as the checklist.
 
 ## Hard rules

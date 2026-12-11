@@ -5,41 +5,15 @@ import { AiFillGithub } from "react-icons/ai";
 import { BiLinkExternal } from "react-icons/bi";
 import { HiArrowNarrowRight } from "react-icons/hi";
 import { IoClose } from "react-icons/io5";
-import { Button } from "./ui/Button";
 import { useSmoothScroll } from "./motion";
 import styles from "./ProjectCard.module.css";
-
-/** Pale tints for cards without a screenshot, keyed by service line. */
-const TINTS = ["tintCobalt", "tintTeal", "tintViolet"];
-const TINT_BY_SERVICE = {
-  "Backend engineering": "tintCobalt",
-  "AI integration": "tintTeal",
-  "Full-stack product": "tintViolet",
-};
-
-function tintFor(project) {
-  if (project.serviceLine && TINT_BY_SERVICE[project.serviceLine]) {
-    return TINT_BY_SERVICE[project.serviceLine];
-  }
-  const n = parseInt(project.index, 10);
-  return TINTS[(Number.isNaN(n) ? 0 : n - 1) % TINTS.length];
-}
 
 function chipLabel(project) {
   return project.serviceLine ?? project.domain?.split("·")[0].trim();
 }
 
-/** Abstract stacked bars, drawn in CSS, for projects with no screenshot. */
-function Placeholder() {
-  return (
-    <div className={styles.placeholder} aria-hidden="true">
-      <span />
-      <span />
-      <span />
-      <span />
-      <span />
-    </div>
-  );
+function tagsFor(project, count = 4) {
+  return Object.values(project.stack ?? {}).flat().slice(0, count);
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -49,21 +23,32 @@ function Placeholder() {
 /**
  * A case-study card. `headingAs` sets the name's heading level: "h3" under a
  * section's h2 (default), "h2" on a page whose only other heading is the h1.
- * "Read the case study" opens the full write-up in a
- * dialog. Visiting a page with #<project id> in the address opens that
- * project's dialog on load, so /projects#amani links shared before the
- * redesign still land on the right project.
+ * "Read the case study" opens the full write-up in a dialog. Visiting a page
+ * with #<project id> in the address opens that project's dialog on load (the
+ * home page's work tiles link to /projects#<id>), and so does a later hash
+ * change on the same page.
  */
 export const ProjectCard = ({ project, headingAs: Heading = "h3" }) => {
   const [open, setOpen] = useState(false);
   const titleId = useId();
   const chip = chipLabel(project);
+  const tags = tagsFor(project);
 
   useEffect(() => {
-    if (window.location.hash !== `#${project.id}`) return;
-    // Deferred a frame so the dialog opens after hydration, not during it.
-    const frame = requestAnimationFrame(() => setOpen(true));
-    return () => cancelAnimationFrame(frame);
+    const hash = `#${project.id}`;
+    let frame = 0;
+    const check = () => {
+      if (window.location.hash !== hash) return;
+      // Deferred a frame so the dialog opens after hydration, not during it.
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setOpen(true));
+    };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", check);
+    };
   }, [project.id]);
 
   const close = useCallback(() => {
@@ -76,51 +61,51 @@ export const ProjectCard = ({ project, headingAs: Heading = "h3" }) => {
 
   return (
     <>
-      <article id={project.id} className={styles.card} aria-labelledby={titleId}>
-        <div className={`${styles.thumb} ${styles[tintFor(project)]}`}>
-          {project.imageSrc ? (
-            <Image
-              src={project.imageSrc}
-              alt=""
-              fill
-              sizes="(min-width: 1000px) 380px, (min-width: 620px) 50vw, 100vw"
-              className={styles.thumbImage}
-            />
-          ) : (
-            <Placeholder />
-          )}
-          {chip ? <span className={styles.chip}>{chip}</span> : null}
-        </div>
+      <article
+        id={project.id}
+        className={styles.card}
+        aria-labelledby={titleId}
+        data-cursor-marquee-text="Read case"
+      >
+        {chip ? <p className={styles.chip}>{chip}</p> : null}
 
-        <div className={styles.body}>
-          <Heading id={titleId} className={styles.name}>
-            {project.name}
-          </Heading>
-          <p className={styles.subtitle}>{project.subtitle}</p>
-          <p className={styles.summary}>{project.summary}</p>
+        <Heading id={titleId} className={styles.name}>
+          {project.name}
+        </Heading>
+        <p className={styles.subtitle}>{project.subtitle}</p>
+        <p className={styles.summary}>{project.summary}</p>
 
-          {project.outcome ? (
-            <p className={styles.outcome}>
-              <span className={styles.outcomeLabel}>Result</span>
-              {project.outcome}
-            </p>
-          ) : null}
-
-          <p className={styles.meta}>
-            {project.role} · {project.kind}
+        {project.outcome ? (
+          <p className={styles.outcome}>
+            <span className={styles.outcomeLabel}>Result</span>
+            {project.outcome}
           </p>
+        ) : null}
 
-          <button
-            type="button"
-            className={styles.open}
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-          >
-            Read the case study
-            <span className="srOnly">: {project.name}</span>
-            <HiArrowNarrowRight className={styles.openIcon} aria-hidden="true" />
-          </button>
-        </div>
+        {tags.length ? (
+          <ul className={styles.cardTags} aria-label="Built with">
+            {tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        ) : null}
+
+        <p className={styles.meta}>
+          {project.role}
+          <br />
+          {project.kind}
+        </p>
+
+        <button
+          type="button"
+          className={styles.open}
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+        >
+          Read the case study
+          <span className="srOnly">: {project.name}</span>
+          <HiArrowNarrowRight className={styles.openIcon} aria-hidden="true" />
+        </button>
       </article>
 
       <ProjectDossier project={project} open={open} onClose={close} />
@@ -323,16 +308,21 @@ export const ProjectDossier = ({ project, open = false, onClose }) => {
             {links.length ? (
               <div className={styles.links}>
                 {links.map((l, i) => (
-                  <Button
+                  <a
                     key={l.href}
                     href={l.href}
-                    size="small"
-                    variant={i === 0 ? "primary" : "secondary"}
-                    icon={l.type === "github" ? <AiFillGithub /> : <BiLinkExternal />}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${styles.link} ${i === 0 ? styles.linkPrimary : ""}`}
                     aria-label={`${l.label}: ${project.name} (opens in a new tab)`}
                   >
                     {l.label}
-                  </Button>
+                    {l.type === "github" ? (
+                      <AiFillGithub aria-hidden="true" className={styles.linkIcon} />
+                    ) : (
+                      <BiLinkExternal aria-hidden="true" className={styles.linkIcon} />
+                    )}
+                  </a>
                 ))}
               </div>
             ) : (

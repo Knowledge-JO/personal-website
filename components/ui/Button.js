@@ -5,7 +5,8 @@ import styles from "./Button.module.css";
  * The site's one button. Renders a Next.js link for internal paths,
  * a plain anchor for external ones, and a <button> when there is no href.
  *
- * variant: "primary" | "secondary" | "inverse"
+ * variant: "primary" (emerald) | "secondary" (ink outline on stone)
+ *          | "inverse" (stone, for night or emerald backgrounds)
  * size: "default" | "small"
  */
 export function Button({
@@ -20,7 +21,7 @@ export function Button({
 }) {
   const cls = [
     styles.button,
-    styles[variant],
+    styles[variant] || styles.primary,
     size === "small" ? styles.small : "",
     block ? styles.block : "",
     className,
@@ -30,7 +31,7 @@ export function Button({
 
   const content = (
     <>
-      {children}
+      <span className={styles.label}>{children}</span>
       {icon ? <span className={styles.icon} aria-hidden="true">{icon}</span> : null}
     </>
   );

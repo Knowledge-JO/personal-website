@@ -1,0 +1,81 @@
+.band {
+  position: relative;
+  padding-block: 2rem 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.list {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Each item carries its separator on its right, so the gap between the two
+   copies is the same as the gap between any two items. */
+.item {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "wdth" 72;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--emerald);
+}
+
+.sep {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 1.5rem;
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 600px) {
+  .band {
+    padding-block: 1.5rem 2rem;
+  }
+
+  .item {
+    font-size: 1.375rem;
+  }
+
+  .sep {
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-inline: 1rem;
+  }
+}
+
+/* No loop: the list wraps into a still, centred block. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    justify-content: center;
+    padding-inline: var(--gutter);
+    will-change: auto;
+  }
+
+  .list {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+
+  .copy {
+    display: none;
+  }
+}
