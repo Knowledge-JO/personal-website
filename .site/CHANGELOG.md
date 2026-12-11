@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-11: Hero animated background (branch `light-rebrand`)
+
+- Asked for by the owner on 2026-12-11: take away the mouse-follow project card in the hero and use an animated background instead. Preview only.
+
+What changed:
+
+- Hero: the cursor project card is gone. Behind the headline, soft emerald, mint, brass and sand light drifts slowly over stone, two thin ring outlines turn, and a faint dot field breathes. It does not follow the pointer.
+- The background pauses while the hero is off screen and stands still under reduced motion.
+
 ## 2026-12-11: Layout fixes from the browser check (branch `light-rebrand`)
 
 - Approved by the owner on 2026-12-11 ("Fix all four"), preview only. Found by checking the preview in a real browser on desktop and phone.

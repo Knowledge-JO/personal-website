@@ -42,7 +42,7 @@ GSAP with ScrollTrigger, SplitText, DrawSVG, Inertia and Draggable, and Lenis sm
 
 - Load: emerald scribble wipes away once fonts are in; hero text rises in by letter.
 - `data-scroll-reveal`, `data-draw-line`, `data-font-weight-hover` (letters near the cursor change weight), `data-page-theme="dark"` (page turns night green), `data-cursor-marquee-text` (cursor label).
-- Section motion: hero cursor card, tool marquee that flips with scroll direction, pinned 3D work stack with a rotating badge, rising cards you can flick in the dark section.
+- Section motion: hero animated background (drifting emerald, mint and brass light, turning ring outlines, a breathing dot field; no cursor follow), tool marquee that flips with scroll direction, pinned 3D work stack with a rotating badge, rising cards you can flick in the dark section.
 
 ## Phones and access
 
