@@ -116,86 +116,91 @@ export function WorkStack() {
     return () => mm.revert();
   }, [lenisRef]);
 
+  // The plain wrapper div belongs to React. Pinning moves the section into a
+  // GSAP pin-spacer; without the wrapper, React would try to remove the
+  // section from its old parent when you leave the page and crash.
   return (
-    <section ref={rootRef} id="work" className={styles.root} aria-labelledby="work-title">
-      <div className={`container ${styles.inner}`}>
-        <div className={styles.intro}>
-          <h2 id="work-title" className={`hSection ${styles.title}`}>
-            <span data-scroll-reveal="chars" data-font-weight-hover data-rest="700" data-near="200">
-              Selected
-            </span>{" "}
-            <span
-              className="alt"
-              data-scroll-reveal="chars"
-              data-font-weight-hover
-              data-rest="300"
-              data-near="800"
-            >
-              work
-            </span>
-          </h2>
-          <p className={`para ${styles.lede}`} data-scroll-reveal="lines">
-            A few products I built the backend for, on my own and in small teams.
-          </p>
-          <p className={styles.hint} aria-hidden="true">
-            Scroll to flip through {CARDS.length} cases
-          </p>
-          <Link href="/projects" className={styles.all}>
-            <span data-draw-line="hover">See all {TOTAL} projects</span>
-          </Link>
-        </div>
+    <div>
+      <section ref={rootRef} id="work" className={styles.root} aria-labelledby="work-title">
+        <div className={`container ${styles.inner}`}>
+          <div className={styles.intro}>
+            <h2 id="work-title" className={`hSection ${styles.title}`}>
+              <span data-scroll-reveal="chars" data-font-weight-hover data-rest="700" data-near="200">
+                Selected
+              </span>{" "}
+              <span
+                className="alt"
+                data-scroll-reveal="chars"
+                data-font-weight-hover
+                data-rest="300"
+                data-near="800"
+              >
+                work
+              </span>
+            </h2>
+            <p className={`para ${styles.lede}`} data-scroll-reveal="lines">
+              A few products I built the backend for, on my own and in small teams.
+            </p>
+            <p className={styles.hint} aria-hidden="true">
+              Scroll to flip through {CARDS.length} cases
+            </p>
+            <Link href="/projects" className={styles.all}>
+              <span data-draw-line="hover">See all {TOTAL} projects</span>
+            </Link>
+          </div>
 
-        <div className={styles.stage}>
-          <ol className={styles.stack}>
-            {CARDS.map((card, i) => (
-              <li key={card.id} className={styles.item} data-stack-card>
-                <Link
-                  href={`/projects/${card.id}`}
-                  className={`${styles.card} ${card.tone}`}
-                  data-cursor-marquee-text="View case"
-                  aria-labelledby={`${card.id}-stack-name ${card.id}-stack-sub`}
-                >
-                  <span className={styles.rings} aria-hidden="true" />
-                  <div className={styles.top}>
-                    <span className={styles.caseNo}>Case {String(i + 1).padStart(2, "0")}</span>
-                    <span className={styles.tags}>
-                      {card.tags.map((tag) => (
-                        <span key={tag} className={styles.tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </span>
-                  </div>
-                  <div className={styles.bottom}>
-                    <h3 id={`${card.id}-stack-name`} className={styles.name}>
-                      {card.name}
-                    </h3>
-                    <p id={`${card.id}-stack-sub`} className={styles.subtitle}>
-                      {card.subtitle}
-                    </p>
-                    <p className={styles.summary}>{card.summary}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <div className={styles.stage}>
+            <ol className={styles.stack}>
+              {CARDS.map((card, i) => (
+                <li key={card.id} className={styles.item} data-stack-card>
+                  <Link
+                    href={`/projects/${card.id}`}
+                    className={`${styles.card} ${card.tone}`}
+                    data-cursor-marquee-text="View case"
+                    aria-labelledby={`${card.id}-stack-name ${card.id}-stack-sub`}
+                  >
+                    <span className={styles.rings} aria-hidden="true" />
+                    <div className={styles.top}>
+                      <span className={styles.caseNo}>Case {String(i + 1).padStart(2, "0")}</span>
+                      <span className={styles.tags}>
+                        {card.tags.map((tag) => (
+                          <span key={tag} className={styles.tag}>
+                            {tag}
+                          </span>
+                        ))}
+                      </span>
+                    </div>
+                    <div className={styles.bottom}>
+                      <h3 id={`${card.id}-stack-name`} className={styles.name}>
+                        {card.name}
+                      </h3>
+                      <p id={`${card.id}-stack-sub`} className={styles.subtitle}>
+                        {card.subtitle}
+                      </p>
+                      <p className={styles.summary}>{card.summary}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ol>
 
-          <div ref={badgeRef} className={styles.badge} aria-hidden="true">
-            <svg viewBox="0 0 200 200" focusable="false">
-              <defs>
-                <path id={ringId} d="M28,100 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" />
-              </defs>
-              <text className={styles.badgeText}>
-                <textPath href={`#${ringId}`} textLength="448" lengthAdjust="spacing">
-                  {BADGE_TEXT}
-                </textPath>
-              </text>
-              <circle cx="100" cy="100" r="30" className={styles.badgeCore} />
-              <path d="M90 110 L110 90 M95 90 H110 V105" className={styles.badgeArrow} />
-            </svg>
+            <div ref={badgeRef} className={styles.badge} aria-hidden="true">
+              <svg viewBox="0 0 200 200" focusable="false">
+                <defs>
+                  <path id={ringId} d="M28,100 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" />
+                </defs>
+                <text className={styles.badgeText}>
+                  <textPath href={`#${ringId}`} textLength="448" lengthAdjust="spacing">
+                    {BADGE_TEXT}
+                  </textPath>
+                </text>
+                <circle cx="100" cy="100" r="30" className={styles.badgeCore} />
+                <path d="M90 110 L110 90 M95 90 H110 V105" className={styles.badgeArrow} />
+              </svg>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

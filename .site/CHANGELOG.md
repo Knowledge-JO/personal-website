@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12: Fix crash when opening a case from Selected work (branch `light-rebrand`)
+
+- Reported by the owner on 2026-12-12: on desktop, clicking a Selected work card opened an error page ("This page couldn't load").
+- Cause: on desktop the Selected work section is pinned by GSAP, which moves the section into a pin-spacer. Leaving the page, React tried to remove the section from its old parent and threw "Failed to execute 'removeChild'".
+- Fix: `components/sections/WorkStack.js` wraps the section in a plain div that React owns, so the pin-spacer lives inside it and React removes the wrapper instead. No visual change.
+
 ## 2026-12-11: SEO and content pass (branch `light-rebrand`)
 
 - Asked for by the owner on 2026-12-11: an SEO and content check and optimization. Preview only.
