@@ -5,7 +5,7 @@ import { profile } from "@/data/profile";
  * structured-data URL is built from it, so a custom domain later is a
  * one-line change here.
  */
-export const SITE_URL = "https://knowledge-okhakumhe.vercel.app";
+export const SITE_URL = "https://knowledgejo.vercel.app";
 
 export const SITE_NAME = profile.name;
 

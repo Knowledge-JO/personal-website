@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15: knowledgejo.vercel.app is the main address
+
+- Asked for by the owner on 2026-12-15 ("Switch it too"), after their outreach moved to linking knowledgejo.vercel.app.
+- `SITE_URL` in `utils/seo.js` is now https://knowledgejo.vercel.app, so canonical links, the sitemap, robots.txt, link previews and structured data all point there. knowledge-okhakumhe.vercel.app still serves the same site and points search engines at knowledgejo.
+
 ## 2026-12-15: `main` brought level with `live`
 
 - Asked for by the owner on 2026-12-15: merge the live branch into `main` so knowledgejo.vercel.app shows the new portfolio.
