@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15: `main` brought level with `live`
+
+- Asked for by the owner on 2026-12-15: merge the live branch into `main` so knowledgejo.vercel.app shows the new portfolio.
+- `main` had no commits of its own past `live`, so this was a fast-forward and nothing on `main` was lost.
+- knowledgejo.vercel.app was already serving the new site: its Vercel project builds production from `live`. Both addresses keep the canonical link on https://knowledge-okhakumhe.vercel.app.
+
 ## 2026-12-12: Fix crash when opening a case from Selected work (branch `light-rebrand`)
 
 - Reported by the owner on 2026-12-12: on desktop, clicking a Selected work card opened an error page ("This page couldn't load").
