@@ -137,7 +137,7 @@ export const projects = [
     name: "Oré",
     subtitle: "Voice-first AI creative companion",
     kind: "NestJS AI platform — team",
-    role: "Backend engineer · Residence Spaces",
+    role: "Full stack developer · Residence Spaces",
     period: "May 2026 — Jun 2026",
     domain: "Consumer AI · prompt systems",
     accent: "ice",
@@ -194,30 +194,20 @@ export const projects = [
     accent: "lime",
     featured: true,
     summary:
-      "A landlord–tenant platform: property listing, identity and income verification, tenancy lifecycle, rent reminders and WhatsApp notifications. I built the admin dashboard, including its applications review screen, the identity and income checks, and the scheduled rent reminders.",
+      "A landlord–tenant platform: property listing, identity and income verification, tenancy lifecycle, rent reminders and WhatsApp notifications. I built the whole admin dashboard, including its applications review screen, and worked on the identity and income checks and the scheduled rent reminders.",
     problem:
       "Onboarding a tenant is a multi-party workflow — identity check, income proof, landlord approval, unit occupancy, then months of reminders — and any step that silently fails leaves a unit in the wrong state.",
     approach:
-      "I built the admin dashboard, including its applications review screen, Dojah NIN/liveness verification with a circuit breaker and retries, Mono income webhooks with Redis-cached account IDs, scheduled rent reminders that reach both landlord and tenant on WhatsApp and email, and OTP-gated property mutations.",
-    metrics: [
-      { value: "107", label: "Core API routes" },
-      { value: "22", label: "Prisma models" },
-      { value: "40", label: "Migrations" },
-      { value: "3", label: "Apps" },
-      { value: "8", label: "Admin API routes" },
-    ],
+      "I built the whole admin dashboard, including its applications review screen. I also worked on the identity and income checks, connected the outside identity service, and worked on the scheduled rent reminders that reach both landlord and tenant on WhatsApp and email.",
+    metrics: [],
     highlights: [
-      {
-        title: "Making a flaky identity API usable",
-        body: "NIN and liveness wrapped in a circuit breaker, retried, forced onto IPv4 to sidestep a DNS failure, with images compressed via sharp so large phone photos stop timing out.",
-      },
       {
         title: "Rent reminders for landlord and tenant",
         body: "Landlords and tenants both needed rent reminders, and the hard part was a user problem more than a technical one: reaching both sides without conflict. Scheduled reminders go to each of them in their WhatsApp DMs, important notices also go by email, and landlord and tenant stay in sync.",
       },
       {
-        title: "Applications review, API through UI",
-        body: "On the Next.js admin dashboard I built the applications table, hooks and API client — the review feature end to end, not only the backend.",
+        title: "The whole admin dashboard",
+        body: "I built the admin dashboard from start to finish, including the screen where rental applications are reviewed.",
       },
     ],
     stack: {
