@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22: Residence case study corrected (branch `light-rebrand`, preview only)
+
+- Asked for by the owner on 2026-12-22 ("correct the page"): the case study said they stopped duplicate rent reminders with a database rule, which they did not build.
+- In their words, the work was a user problem: landlords and tenants both needed rent reminders without conflict, so scheduled reminders go to both on WhatsApp, important notices also go by email, and both sides stay in sync.
+- Changed in `data/projects.js`: the Residence approach line and the "Reminders that cannot double-send" highlight. Not live until the owner says so.
+
 ## 2026-12-15: knowledgejo.vercel.app is the main address
 
 - Asked for by the owner on 2026-12-15 ("Switch it too"), after their outreach moved to linking knowledgejo.vercel.app.

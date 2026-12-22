@@ -198,7 +198,7 @@ export const projects = [
     problem:
       "Onboarding a tenant is a multi-party workflow — identity check, income proof, landlord approval, unit occupancy, then months of reminders — and any step that silently fails leaves a unit in the wrong state.",
     approach:
-      "I owned the application lifecycle, Dojah NIN/liveness verification with a circuit breaker and retries, Mono income webhooks with Redis-cached account IDs, the rent-reminder cron (deduplicated by a unique period key), and OTP-gated property mutations. A teammate owned subscription credits and the admin-dashboard shell.",
+      "I owned the application lifecycle, Dojah NIN/liveness verification with a circuit breaker and retries, Mono income webhooks with Redis-cached account IDs, rent reminders that reach both landlord and tenant on WhatsApp and email, and OTP-gated property mutations. A teammate owned subscription credits and the admin-dashboard shell.",
     metrics: [
       { value: "107", label: "Core API routes" },
       { value: "22", label: "Prisma models" },
@@ -216,8 +216,8 @@ export const projects = [
         body: "NIN and liveness wrapped in a circuit breaker, retried, forced onto IPv4 to sidestep a DNS failure, with images compressed via sharp so large phone photos stop timing out.",
       },
       {
-        title: "Reminders that cannot double-send",
-        body: "Correctness is a UNIQUE constraint on [tenancy, type, period], so two cron instances cannot send the same period's reminder twice.",
+        title: "Rent reminders for landlord and tenant",
+        body: "Landlords and tenants both needed rent reminders, and the hard part was a user problem more than a technical one: reaching both sides without conflict. Scheduled reminders go to each of them in their WhatsApp DMs, important notices also go by email, and landlord and tenant stay in sync.",
       },
       {
         title: "Applications review, API through UI",

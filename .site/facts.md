@@ -16,6 +16,7 @@ Facts already on the site, and where they come from.
 
 ## Needs the owner
 
+- Residence case study (asked 2026-12-22): confirm the other technical claims before relying on them: the five numbers (107 core API routes, 22 Prisma models, 40 migrations, 3 apps, 8 admin API routes), "primary author of the core domain services on a three-person team", the Dojah circuit breaker, retries, IPv4 workaround and sharp compression, Mono webhooks with Redis-cached account IDs, OTP-gated property mutations, approval creating the tenancy and marking the unit occupied, the admin applications table, the teammate's share, and the period (page says Mar 2026; the owner's dates may be Mar to Nov 2026).
 - A client-facing result for each case study (users, transactions, time saved): ChainPaye, Amani, Optimus Gate, Residence and the Amani MCP layer. Goes in the `outcome` field and shows as "Result" on the case page.
 - A screenshot or short screen recording for each case page (`imageSrc` in `data/projects.js`). Only Sentinel Finance has one.
 - Permission to name each client.
