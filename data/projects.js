@@ -194,11 +194,11 @@ export const projects = [
     accent: "lime",
     featured: true,
     summary:
-      "A landlord–tenant platform: property listing, identity and income verification, tenancy lifecycle, rent reminders and WhatsApp notifications. I worked on the admin dashboard and its applications review screen, the identity and income checks, and the scheduled rent reminders.",
+      "A landlord–tenant platform: property listing, identity and income verification, tenancy lifecycle, rent reminders and WhatsApp notifications. I built the admin dashboard, including its applications review screen, the identity and income checks, and the scheduled rent reminders.",
     problem:
       "Onboarding a tenant is a multi-party workflow — identity check, income proof, landlord approval, unit occupancy, then months of reminders — and any step that silently fails leaves a unit in the wrong state.",
     approach:
-      "I built the applications review screen in the admin dashboard, Dojah NIN/liveness verification with a circuit breaker and retries, Mono income webhooks with Redis-cached account IDs, scheduled rent reminders that reach both landlord and tenant on WhatsApp and email, and OTP-gated property mutations. A teammate owned subscription credits and the admin-dashboard shell.",
+      "I built the admin dashboard, including its applications review screen, Dojah NIN/liveness verification with a circuit breaker and retries, Mono income webhooks with Redis-cached account IDs, scheduled rent reminders that reach both landlord and tenant on WhatsApp and email, and OTP-gated property mutations.",
     metrics: [
       { value: "107", label: "Core API routes" },
       { value: "22", label: "Prisma models" },
